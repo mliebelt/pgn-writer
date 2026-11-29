@@ -30,7 +30,7 @@
     "@mliebelt/pgn-types": "^1.0.4"
   },
   "devDependencies": {
-    "@mliebelt/pgn-reader": "1.2.30",
+    "@mliebelt/pgn-reader": "1.2.31",
     "@rollup/plugin-commonjs": "^29.0.0",
     "@rollup/plugin-node-resolve": "^16.0.0",
     "@types/node": "^26.0.0",
