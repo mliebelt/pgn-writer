@@ -1,0 +1,1251 @@
+{
+ "variations": {
+  "pgn": "[White \"A\"][Black \"B\"] 1. e4 e5 (1... c5 2. Nf3 (2. c3 d5) 2... d6) 2. Nf3 Nc6 (2... Nf6 3. Nxe5) 3. Bb5 a6 1-0",
+  "game": {
+   "tags": {
+    "White": "A",
+    "Black": "B",
+    "messages": [],
+    "Result": "1-0"
+   },
+   "gameComment": null,
+   "moves": [
+    {
+     "moveNumber": 1,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "e",
+      "row": "4",
+      "check": null,
+      "promotion": null,
+      "notation": "e4"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 0,
+     "index": 0,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+     "from": "e2",
+     "to": "e4",
+     "next": 1
+    },
+    {
+     "moveNumber": 1,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "e",
+      "row": "5",
+      "check": null,
+      "promotion": null,
+      "notation": "e5"
+     },
+     "variations": [
+      {
+       "moveNumber": 1,
+       "notation": {
+        "fig": null,
+        "strike": null,
+        "col": "c",
+        "row": "5",
+        "check": null,
+        "promotion": null,
+        "notation": "c5"
+       },
+       "variations": [],
+       "nag": null,
+       "commentDiag": null,
+       "turn": "b",
+       "variationLevel": 1,
+       "prev": 0,
+       "index": 2,
+       "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2",
+       "from": "c7",
+       "to": "c5",
+       "next": 3
+      }
+     ],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 0,
+     "prev": 0,
+     "index": 1,
+     "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+     "from": "e7",
+     "to": "e5",
+     "next": 7
+    },
+    {
+     "moveNumber": 1,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "c",
+      "row": "5",
+      "check": null,
+      "promotion": null,
+      "notation": "c5"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 1,
+     "prev": 0,
+     "index": 2,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2",
+     "from": "c7",
+     "to": "c5",
+     "next": 3
+    },
+    {
+     "moveNumber": 2,
+     "notation": {
+      "fig": "N",
+      "strike": null,
+      "col": "f",
+      "row": "3",
+      "check": null,
+      "promotion": null,
+      "notation": "Nf3"
+     },
+     "variations": [
+      {
+       "moveNumber": 2,
+       "notation": {
+        "fig": null,
+        "strike": null,
+        "col": "c",
+        "row": "3",
+        "check": null,
+        "promotion": null,
+        "notation": "c3"
+       },
+       "variations": [],
+       "nag": null,
+       "commentDiag": null,
+       "turn": "w",
+       "variationLevel": 2,
+       "prev": 2,
+       "index": 4,
+       "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2",
+       "from": "c2",
+       "to": "c3",
+       "next": 5
+      }
+     ],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 1,
+     "prev": 2,
+     "index": 3,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+     "from": "g1",
+     "to": "f3",
+     "next": 6
+    },
+    {
+     "moveNumber": 2,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "c",
+      "row": "3",
+      "check": null,
+      "promotion": null,
+      "notation": "c3"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 2,
+     "prev": 2,
+     "index": 4,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2",
+     "from": "c2",
+     "to": "c3",
+     "next": 5
+    },
+    {
+     "moveNumber": 2,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "d",
+      "row": "5",
+      "check": null,
+      "promotion": null,
+      "notation": "d5"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 2,
+     "prev": 4,
+     "index": 5,
+     "fen": "rnbqkbnr/pp2pppp/8/2pp4/4P3/2P5/PP1P1PPP/RNBQKBNR w KQkq d6 0 3",
+     "from": "d7",
+     "to": "d5"
+    },
+    {
+     "moveNumber": 2,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "d",
+      "row": "6",
+      "check": null,
+      "promotion": null,
+      "notation": "d6"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 1,
+     "prev": 3,
+     "index": 6,
+     "fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+     "from": "d7",
+     "to": "d6"
+    },
+    {
+     "moveNumber": 2,
+     "notation": {
+      "fig": "N",
+      "strike": null,
+      "col": "f",
+      "row": "3",
+      "check": null,
+      "promotion": null,
+      "notation": "Nf3"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 0,
+     "prev": 1,
+     "index": 7,
+     "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+     "from": "g1",
+     "to": "f3",
+     "next": 8
+    },
+    {
+     "moveNumber": 2,
+     "notation": {
+      "fig": "N",
+      "strike": null,
+      "col": "c",
+      "row": "6",
+      "check": null,
+      "promotion": null,
+      "notation": "Nc6"
+     },
+     "variations": [
+      {
+       "moveNumber": 2,
+       "notation": {
+        "fig": "N",
+        "strike": null,
+        "col": "f",
+        "row": "6",
+        "check": null,
+        "promotion": null,
+        "notation": "Nf6"
+       },
+       "variations": [],
+       "nag": null,
+       "commentDiag": null,
+       "turn": "b",
+       "variationLevel": 1,
+       "prev": 7,
+       "index": 9,
+       "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+       "from": "g8",
+       "to": "f6",
+       "next": 10
+      }
+     ],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 0,
+     "prev": 7,
+     "index": 8,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+     "from": "b8",
+     "to": "c6",
+     "next": 11
+    },
+    {
+     "moveNumber": 2,
+     "notation": {
+      "fig": "N",
+      "strike": null,
+      "col": "f",
+      "row": "6",
+      "check": null,
+      "promotion": null,
+      "notation": "Nf6"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 1,
+     "prev": 7,
+     "index": 9,
+     "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+     "from": "g8",
+     "to": "f6",
+     "next": 10
+    },
+    {
+     "moveNumber": 3,
+     "notation": {
+      "fig": "N",
+      "strike": "x",
+      "col": "e",
+      "row": "5",
+      "check": null,
+      "promotion": null,
+      "notation": "Nxe5"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 1,
+     "prev": 9,
+     "index": 10,
+     "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+     "from": "f3",
+     "to": "e5"
+    },
+    {
+     "moveNumber": 3,
+     "notation": {
+      "fig": "B",
+      "strike": null,
+      "col": "b",
+      "row": "5",
+      "check": null,
+      "promotion": null,
+      "notation": "Bb5"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 0,
+     "prev": 8,
+     "index": 11,
+     "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+     "from": "f1",
+     "to": "b5",
+     "next": 12
+    },
+    {
+     "moveNumber": 3,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "a",
+      "row": "6",
+      "check": null,
+      "promotion": null,
+      "notation": "a6"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 0,
+     "prev": 11,
+     "index": 12,
+     "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+     "from": "a7",
+     "to": "a6"
+    }
+   ],
+   "messages": []
+  },
+  "expected": "[White \"A\"]\n[Black \"B\"]\n[Result \"1-0\"]\n\n1. e4 e5 ( 1... c5 2. Nf3 ( 2. c3 d5 ) d6 ) 2. Nf3 Nc6 ( 2... Nf6 3. Nxe5 ) 3. Bb5 a6 1-0",
+  "expectedLong": "1. e2-e4 e7-e5 ( 1... c7-c5 2. Ng1-f3 ( 2. c2-c3 d7-d5 ) d7-d6 ) 2. Ng1-f3 Nb8-c6 ( 2... Ng8-f6 3. Nf3xe5 ) 3. Bf1-b5 a7-a6 1-0"
+ },
+ "variationOnFirstMove": {
+  "pgn": "1. e4 (1. d4 d5 2. c4) (1. c4 e5) 1... e5 2. Nf3 *",
+  "game": {
+   "tags": {
+    "Result": "*"
+   },
+   "gameComment": null,
+   "moves": [
+    {
+     "moveNumber": 1,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "e",
+      "row": "4",
+      "check": null,
+      "promotion": null,
+      "notation": "e4"
+     },
+     "variations": [
+      {
+       "moveNumber": 1,
+       "notation": {
+        "fig": null,
+        "strike": null,
+        "col": "d",
+        "row": "4",
+        "check": null,
+        "promotion": null,
+        "notation": "d4"
+       },
+       "variations": [],
+       "nag": null,
+       "commentDiag": null,
+       "turn": "w",
+       "variationLevel": 1,
+       "index": 1,
+       "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1",
+       "from": "d2",
+       "to": "d4",
+       "next": 2
+      },
+      {
+       "moveNumber": 1,
+       "notation": {
+        "fig": null,
+        "strike": null,
+        "col": "c",
+        "row": "4",
+        "check": null,
+        "promotion": null,
+        "notation": "c4"
+       },
+       "variations": [],
+       "nag": null,
+       "commentDiag": null,
+       "turn": "w",
+       "variationLevel": 1,
+       "index": 4,
+       "fen": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq c3 0 1",
+       "from": "c2",
+       "to": "c4",
+       "next": 5
+      }
+     ],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 0,
+     "index": 0,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+     "from": "e2",
+     "to": "e4",
+     "next": 6
+    },
+    {
+     "moveNumber": 1,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "d",
+      "row": "4",
+      "check": null,
+      "promotion": null,
+      "notation": "d4"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 1,
+     "index": 1,
+     "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1",
+     "from": "d2",
+     "to": "d4",
+     "next": 2
+    },
+    {
+     "moveNumber": 1,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "d",
+      "row": "5",
+      "check": null,
+      "promotion": null,
+      "notation": "d5"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 1,
+     "prev": 1,
+     "index": 2,
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq d6 0 2",
+     "from": "d7",
+     "to": "d5",
+     "next": 3
+    },
+    {
+     "moveNumber": 2,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "c",
+      "row": "4",
+      "check": null,
+      "promotion": null,
+      "notation": "c4"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 1,
+     "prev": 2,
+     "index": 3,
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq c3 0 2",
+     "from": "c2",
+     "to": "c4"
+    },
+    {
+     "moveNumber": 1,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "c",
+      "row": "4",
+      "check": null,
+      "promotion": null,
+      "notation": "c4"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 1,
+     "index": 4,
+     "fen": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq c3 0 1",
+     "from": "c2",
+     "to": "c4",
+     "next": 5
+    },
+    {
+     "moveNumber": 1,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "e",
+      "row": "5",
+      "check": null,
+      "promotion": null,
+      "notation": "e5"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 1,
+     "prev": 4,
+     "index": 5,
+     "fen": "rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq e6 0 2",
+     "from": "e7",
+     "to": "e5"
+    },
+    {
+     "moveNumber": 1,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "e",
+      "row": "5",
+      "check": null,
+      "promotion": null,
+      "notation": "e5"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 0,
+     "prev": 0,
+     "index": 6,
+     "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+     "from": "e7",
+     "to": "e5",
+     "next": 7
+    },
+    {
+     "moveNumber": 2,
+     "notation": {
+      "fig": "N",
+      "strike": null,
+      "col": "f",
+      "row": "3",
+      "check": null,
+      "promotion": null,
+      "notation": "Nf3"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 0,
+     "prev": 6,
+     "index": 7,
+     "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+     "from": "g1",
+     "to": "f3"
+    }
+   ],
+   "messages": []
+  },
+  "expected": "[Result \"*\"]\n\n1. e4 ( 1. d4 d5 2. c4 ) ( 1. c4 e5 ) e5 2. Nf3 *",
+  "expectedLong": "1. e2-e4 ( 1. d2-d4 d7-d5 2. c2-c4 ) ( 1. c2-c4 e7-e5 ) e7-e5 2. Ng1-f3 *"
+ },
+ "commentsAndNags": {
+  "pgn": "{Start} 1. e4! {good [%csl Gd4][%cal Ge2e4]} e5?! ({alt} 1... c5 $1) 2. Nf3 {x} *",
+  "game": {
+   "tags": {
+    "Result": "*"
+   },
+   "gameComment": {
+    "comment": "Start"
+   },
+   "moves": [
+    {
+     "moveNumber": 1,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "e",
+      "row": "4",
+      "check": null,
+      "promotion": null,
+      "notation": "e4"
+     },
+     "commentAfter": "good",
+     "variations": [],
+     "nag": [
+      "$1"
+     ],
+     "commentDiag": {
+      "comment": "good",
+      "colorFields": [
+       "Gd4"
+      ],
+      "colorArrows": [
+       "Ge2e4"
+      ]
+     },
+     "turn": "w",
+     "variationLevel": 0,
+     "index": 0,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+     "from": "e2",
+     "to": "e4",
+     "next": 1
+    },
+    {
+     "moveNumber": 1,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "e",
+      "row": "5",
+      "check": null,
+      "promotion": null,
+      "notation": "e5"
+     },
+     "variations": [
+      {
+       "moveNumber": 1,
+       "notation": {
+        "fig": null,
+        "strike": null,
+        "col": "c",
+        "row": "5",
+        "check": null,
+        "promotion": null,
+        "notation": "c5"
+       },
+       "commentMove": "alt",
+       "variations": [],
+       "nag": [
+        "$1"
+       ],
+       "commentDiag": null,
+       "turn": "b",
+       "variationLevel": 1,
+       "prev": 0,
+       "index": 2,
+       "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2",
+       "from": "c7",
+       "to": "c5"
+      }
+     ],
+     "nag": [
+      "$6"
+     ],
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 0,
+     "prev": 0,
+     "index": 1,
+     "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+     "from": "e7",
+     "to": "e5",
+     "next": 3
+    },
+    {
+     "moveNumber": 1,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "c",
+      "row": "5",
+      "check": null,
+      "promotion": null,
+      "notation": "c5"
+     },
+     "commentMove": "alt",
+     "variations": [],
+     "nag": [
+      "$1"
+     ],
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 1,
+     "prev": 0,
+     "index": 2,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2",
+     "from": "c7",
+     "to": "c5"
+    },
+    {
+     "moveNumber": 2,
+     "notation": {
+      "fig": "N",
+      "strike": null,
+      "col": "f",
+      "row": "3",
+      "check": null,
+      "promotion": null,
+      "notation": "Nf3"
+     },
+     "commentAfter": "x",
+     "variations": [],
+     "nag": null,
+     "commentDiag": {
+      "comment": "x"
+     },
+     "turn": "w",
+     "variationLevel": 0,
+     "prev": 1,
+     "index": 3,
+     "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+     "from": "g1",
+     "to": "f3"
+    }
+   ],
+   "messages": []
+  },
+  "expected": "[Result \"*\"]\n\n{Start} 1. e4$1 {good} {[%csl Gd4][%cal Ge2e4]} e5$6 ( {alt} 1... c5$1 ) 2. Nf3 {x} *",
+  "expectedLong": "{Start} 1. e2-e4$1 {good} {[%csl Gd4][%cal Ge2e4]} e7-e5$6 ( {alt} 1... c7-c5$1 ) 2. Ng1-f3 {x} *"
+ },
+ "blackStartsFen": {
+  "pgn": "[SetUp \"1\"][FEN \"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1\"] 1... d5 (1... c5 2. Nf3) 2. exd5 Qxd5 *",
+  "game": {
+   "tags": {
+    "SetUp": "1",
+    "FEN": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "messages": [],
+    "Result": "*"
+   },
+   "gameComment": null,
+   "moves": [
+    {
+     "moveNumber": 1,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "d",
+      "row": "5",
+      "check": null,
+      "promotion": null,
+      "notation": "d5"
+     },
+     "variations": [
+      {
+       "moveNumber": 1,
+       "notation": {
+        "fig": null,
+        "strike": null,
+        "col": "c",
+        "row": "5",
+        "check": null,
+        "promotion": null,
+        "notation": "c5"
+       },
+       "variations": [],
+       "nag": null,
+       "commentDiag": null,
+       "turn": "b",
+       "variationLevel": 1,
+       "index": 1,
+       "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2",
+       "from": "c7",
+       "to": "c5",
+       "next": 2
+      }
+     ],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 0,
+     "index": 0,
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2",
+     "from": "d7",
+     "to": "d5",
+     "next": 3
+    },
+    {
+     "moveNumber": 1,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "c",
+      "row": "5",
+      "check": null,
+      "promotion": null,
+      "notation": "c5"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 1,
+     "index": 1,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2",
+     "from": "c7",
+     "to": "c5",
+     "next": 2
+    },
+    {
+     "moveNumber": 2,
+     "notation": {
+      "fig": "N",
+      "strike": null,
+      "col": "f",
+      "row": "3",
+      "check": null,
+      "promotion": null,
+      "notation": "Nf3"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 1,
+     "prev": 1,
+     "index": 2,
+     "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+     "from": "g1",
+     "to": "f3"
+    },
+    {
+     "moveNumber": 2,
+     "notation": {
+      "fig": null,
+      "disc": "e",
+      "strike": "x",
+      "col": "d",
+      "row": "5",
+      "check": null,
+      "promotion": null,
+      "notation": "exd5"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 0,
+     "prev": 0,
+     "index": 3,
+     "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+     "from": "e4",
+     "to": "d5",
+     "next": 4
+    },
+    {
+     "moveNumber": 2,
+     "notation": {
+      "fig": "Q",
+      "strike": "x",
+      "col": "d",
+      "row": "5",
+      "check": null,
+      "promotion": null,
+      "notation": "Qxd5"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 0,
+     "prev": 3,
+     "index": 4,
+     "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+     "from": "d8",
+     "to": "d5"
+    }
+   ],
+   "messages": []
+  },
+  "expected": "[Result \"*\"]\n[SetUp \"1\"]\n[FEN \"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1\"]\n\n1... d5 ( 1... c5 2. Nf3 ) 2. exd5 Qxd5 *",
+  "expectedLong": "1... d7-d5 ( 1... c7-c5 2. Ng1-f3 ) 2. e4xd5 Qd8xd5 *"
+ },
+ "captures": {
+  "pgn": "1. e4 d5 2. exd5 Nf6 3. Bb5+ c6 4. dxc6 bxc6 5. Bc4 e6 6. Nf3 Be7 7. O-O O-O 1/2-1/2",
+  "game": {
+   "tags": {
+    "Result": "1/2-1/2"
+   },
+   "gameComment": null,
+   "moves": [
+    {
+     "moveNumber": 1,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "e",
+      "row": "4",
+      "check": null,
+      "promotion": null,
+      "notation": "e4"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 0,
+     "index": 0,
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+     "from": "e2",
+     "to": "e4",
+     "next": 1
+    },
+    {
+     "moveNumber": 1,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "d",
+      "row": "5",
+      "check": null,
+      "promotion": null,
+      "notation": "d5"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 0,
+     "prev": 0,
+     "index": 1,
+     "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2",
+     "from": "d7",
+     "to": "d5",
+     "next": 2
+    },
+    {
+     "moveNumber": 2,
+     "notation": {
+      "fig": null,
+      "disc": "e",
+      "strike": "x",
+      "col": "d",
+      "row": "5",
+      "check": null,
+      "promotion": null,
+      "notation": "exd5"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 0,
+     "prev": 1,
+     "index": 2,
+     "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+     "from": "e4",
+     "to": "d5",
+     "next": 3
+    },
+    {
+     "moveNumber": 2,
+     "notation": {
+      "fig": "N",
+      "strike": null,
+      "col": "f",
+      "row": "6",
+      "check": null,
+      "promotion": null,
+      "notation": "Nf6"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 0,
+     "prev": 2,
+     "index": 3,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+     "from": "g8",
+     "to": "f6",
+     "next": 4
+    },
+    {
+     "moveNumber": 3,
+     "notation": {
+      "fig": "B",
+      "strike": null,
+      "col": "b",
+      "row": "5",
+      "check": "+",
+      "promotion": null,
+      "notation": "Bb5+"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 0,
+     "prev": 3,
+     "index": 4,
+     "fen": "rnbqkb1r/ppp1pppp/5n2/1B1P4/8/8/PPPP1PPP/RNBQK1NR b KQkq - 2 3",
+     "from": "f1",
+     "to": "b5",
+     "next": 5
+    },
+    {
+     "moveNumber": 3,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "c",
+      "row": "6",
+      "check": null,
+      "promotion": null,
+      "notation": "c6"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 0,
+     "prev": 4,
+     "index": 5,
+     "fen": "rnbqkb1r/pp2pppp/2p2n2/1B1P4/8/8/PPPP1PPP/RNBQK1NR w KQkq - 0 4",
+     "from": "c7",
+     "to": "c6",
+     "next": 6
+    },
+    {
+     "moveNumber": 4,
+     "notation": {
+      "fig": null,
+      "disc": "d",
+      "strike": "x",
+      "col": "c",
+      "row": "6",
+      "check": null,
+      "promotion": null,
+      "notation": "dxc6"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 0,
+     "prev": 5,
+     "index": 6,
+     "fen": "rnbqkb1r/pp2pppp/2P2n2/1B6/8/8/PPPP1PPP/RNBQK1NR b KQkq - 0 4",
+     "from": "d5",
+     "to": "c6",
+     "next": 7
+    },
+    {
+     "moveNumber": 4,
+     "notation": {
+      "fig": null,
+      "disc": "b",
+      "strike": "x",
+      "col": "c",
+      "row": "6",
+      "check": null,
+      "promotion": null,
+      "notation": "bxc6"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 0,
+     "prev": 6,
+     "index": 7,
+     "fen": "rnbqkb1r/p3pppp/2p2n2/1B6/8/8/PPPP1PPP/RNBQK1NR w KQkq - 0 5",
+     "from": "b7",
+     "to": "c6",
+     "next": 8
+    },
+    {
+     "moveNumber": 5,
+     "notation": {
+      "fig": "B",
+      "strike": null,
+      "col": "c",
+      "row": "4",
+      "check": null,
+      "promotion": null,
+      "notation": "Bc4"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 0,
+     "prev": 7,
+     "index": 8,
+     "fen": "rnbqkb1r/p3pppp/2p2n2/8/2B5/8/PPPP1PPP/RNBQK1NR b KQkq - 1 5",
+     "from": "b5",
+     "to": "c4",
+     "next": 9
+    },
+    {
+     "moveNumber": 5,
+     "notation": {
+      "fig": null,
+      "strike": null,
+      "col": "e",
+      "row": "6",
+      "check": null,
+      "promotion": null,
+      "notation": "e6"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 0,
+     "prev": 8,
+     "index": 9,
+     "fen": "rnbqkb1r/p4ppp/2p1pn2/8/2B5/8/PPPP1PPP/RNBQK1NR w KQkq - 0 6",
+     "from": "e7",
+     "to": "e6",
+     "next": 10
+    },
+    {
+     "moveNumber": 6,
+     "notation": {
+      "fig": "N",
+      "strike": null,
+      "col": "f",
+      "row": "3",
+      "check": null,
+      "promotion": null,
+      "notation": "Nf3"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 0,
+     "prev": 9,
+     "index": 10,
+     "fen": "rnbqkb1r/p4ppp/2p1pn2/8/2B5/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 6",
+     "from": "g1",
+     "to": "f3",
+     "next": 11
+    },
+    {
+     "moveNumber": 6,
+     "notation": {
+      "fig": "B",
+      "strike": null,
+      "col": "e",
+      "row": "7",
+      "check": null,
+      "promotion": null,
+      "notation": "Be7"
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 0,
+     "prev": 10,
+     "index": 11,
+     "fen": "rnbqk2r/p3bppp/2p1pn2/8/2B5/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 7",
+     "from": "f8",
+     "to": "e7",
+     "next": 12
+    },
+    {
+     "moveNumber": 7,
+     "notation": {
+      "notation": "O-O",
+      "check": null
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "w",
+     "variationLevel": 0,
+     "prev": 11,
+     "index": 12,
+     "fen": "rnbqk2r/p3bppp/2p1pn2/8/2B5/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 7",
+     "from": "e1",
+     "to": "g1",
+     "next": 13
+    },
+    {
+     "moveNumber": 7,
+     "notation": {
+      "notation": "O-O",
+      "check": null
+     },
+     "variations": [],
+     "nag": null,
+     "commentDiag": null,
+     "turn": "b",
+     "variationLevel": 0,
+     "prev": 12,
+     "index": 13,
+     "fen": "rnbq1rk1/p3bppp/2p1pn2/8/2B5/5N2/PPPP1PPP/RNBQ1RK1 w - - 4 8",
+     "from": "e8",
+     "to": "g8"
+    }
+   ],
+   "messages": []
+  },
+  "expected": "[Result \"1/2-1/2\"]\n\n1. e4 d5 2. exd5 Nf6 3. Bb5+ c6 4. dxc6 bxc6 5. Bc4 e6 6. Nf3 Be7 7. O-O O-O 1/2-1/2",
+  "expectedLong": "1. e2-e4 d7-d5 2. e4xd5 Ng8-f6 3. Bf1-b5+ c7-c6 4. d5xc6 b7xc6 5. Bb5-c4 e7-e6 6. Ng1-f3 Bf8-e7 7. e1-g1 e8-g8 1/2-1/2"
+ }
+}

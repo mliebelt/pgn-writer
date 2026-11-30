@@ -5,7 +5,7 @@
 
 # In a nutshell ...
 
-Provides base functionality (implemented in Javascript) to write PGN to a string. The input is the one produced by pgn-parser, and used as well by pgn-reader.
+Provides base functionality (implemented in Javascript) to write PGN to a string. The input is the parse tree produced by pgn-parser (the writer numbers the moves itself if the PGN had no move numbers). The structure used by pgn-reader (all moves in one list, linked by `index` and `next`) is accepted as well.
 
 # Goals
 
