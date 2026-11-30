@@ -1,0 +1,71 @@
+# Change Log
+
+All notable changes to this project will be documented in this file.
+This project adheres to [Semantic Versioning](http://semver.org/).
+
+The entries for the versions up to 1.0.5 were written later from the history of the repository.
+
+## [1.1.0](https://www.npmjs.com/package/@mliebelt/pgn-writer/v/1.1.0) 26-11-30
+
+### Changed
+
+* [#362](https://github.com/mliebelt/pgn-writer/issues/362) The writer writes the parse tree of `pgn-parser` directly (including nested variations). The structure of `pgn-reader` (all moves in one list, linked by `index` and `next`) is still accepted, with identical output as before. There is no dependency on `pgn-reader` any more (not even for the tests, now `pgn-parser`), this resolves the circular dependency of the two packages (the dev dependency left over from [#6](https://github.com/mliebelt/pgn-writer/issues/6)). Also solves the root cause of [#252](https://github.com/mliebelt/pgn-writer/issues/252).
+* Moves without a move number (the parser sets it only if it is in the PGN) are numbered by the writer. The start is the number of the first move, else the full move number of the tag `FEN`, else 1.
+* The long notation needs `from` and `to` (only set by `pgn-reader`), for a parse tree the short notation is written.
+* New type `PgnWriterMove` (`PgnMove` of `pgn-types` or `PgnReaderMove`), `PgnGame.moves` and `PgnGame.tags` accept the result of `parseGame` without cast. All former exports are kept.
+* [#99](https://github.com/mliebelt/pgn-writer/issues/99) Migrated the tests from mocha/chai to uvu
+* [#296](https://github.com/mliebelt/pgn-writer/issues/296) Migrated to Typescript 6
+* Dependency updates
+
+### Fixed
+
+* [#356](https://github.com/mliebelt/pgn-writer/issues/356) `LICENSE` and the built files in `lib` are included in the npm package
+
+## [1.0.5](https://www.npmjs.com/package/@mliebelt/pgn-writer/v/1.0.5) 23-05-20
+
+Republished, no changes.
+
+## [1.0.4](https://www.npmjs.com/package/@mliebelt/pgn-writer/v/1.0.4) 23-05-20
+
+### Changed
+
+* Use the notation of the move if available for writing the SAN
+
+### Fixed
+
+## [1.0.3](https://www.npmjs.com/package/@mliebelt/pgn-writer/v/1.0.3) 23-05-10
+
+### Changed
+
+* [#30](https://github.com/mliebelt/pgn-writer/issues/30) Writes the tags as they were read
+
+### Fixed
+
+## [1.0.2](https://www.npmjs.com/package/@mliebelt/pgn-writer/v/1.0.2) 23-01-28
+
+### Changed
+
+* [#9](https://github.com/mliebelt/pgn-writer/issues/9) Allow long notation (`notation: "long"`), the default is the short notation
+
+### Fixed
+
+## [1.0.1](https://www.npmjs.com/package/@mliebelt/pgn-writer/v/1.0.1) 23-01-28
+
+### Changed
+
+* Use the types of `pgn-types`
+
+### Fixed
+
+## [1.0.0](https://www.npmjs.com/package/@mliebelt/pgn-writer/v/1.0.0) 23-01-25
+
+### Changed
+
+* [#5](https://github.com/mliebelt/pgn-writer/issues/5) Migrated to Typescript
+* [#6](https://github.com/mliebelt/pgn-writer/issues/6) Dependency turned around: the writer works with the data structure of `pgn-reader` without using its functions, so `pgn-reader` can use the writer. First version that can be used in `pgn-reader`
+
+### Fixed
+
+## 0.9.0
+
+First published version.

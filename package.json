@@ -8,7 +8,7 @@
     "export",
     "writer"
   ],
-  "version": "1.0.4",
+  "version": "1.1.0",
   "homepage": "https://github.com/mliebelt/pgn-writer/blob/master/README.md",
   "bugs": "https://github.com/mliebelt/pgn-writer/issues",
   "main": "lib/index.umd.js",
@@ -24,7 +24,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mliebelt/pgn-writer.git"
+    "url": "git+https://github.com/mliebelt/pgn-writer.git"
   },
   "dependencies": {
     "@mliebelt/pgn-types": "^1.0.4"
