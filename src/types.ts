@@ -1,3 +1,5 @@
+import type { PgnMove, Tags as PgnTags } from "@mliebelt/pgn-types"
+
 export const PROMOTIONS = {
     'q': 'queen',
     'r': 'rook',
@@ -48,8 +50,11 @@ export type PgnReaderMove = {
 export type SevenRoosterTagKeys = 'Event'|'Site'|'Round'|'White'|'Black'|'Result|Date'
 export type Tags = { string: string }
 
+/** A move as written by the writer: either from the parse tree of pgn-parser, or from pgn-reader. */
+export type PgnWriterMove = PgnMove | PgnReaderMove
+
 export type PgnGame = {
-    tags?: Tags,
+    tags?: Tags | PgnTags,
     gameComment?: GameComment,
-    moves: PgnReaderMove[]
+    moves: PgnWriterMove[]
 }

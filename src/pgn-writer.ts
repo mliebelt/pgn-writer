@@ -1,4 +1,4 @@
-import {PgnGame, PgnReaderMove, PgnWriterConfiguration} from "./types";
+import {PgnGame, PgnReaderMove, PgnWriterConfiguration, PgnWriterMove} from "./types";
 
 export const writeGame = function(game:PgnGame, configuration:PgnWriterConfiguration = {}) {
     return writePgn(game, configuration)
@@ -6,12 +6,14 @@ export const writeGame = function(game:PgnGame, configuration:PgnWriterConfigura
 
 
 /**
- * Writes the pgn (fully) of the current game. The algorithm goes like that:
- * * Start with the first move (there has to be only one in the main line)
- * * For each move (call that recursively)
+ * Writes the pgn (fully) of the current game. The input may be either the parse tree of pgn-parser
+ * (variations are nested arrays of moves), or the structure of pgn-reader (all moves in one list,
+ * linked by `index` / `next`). Both are converted to "lines" first: a line is the list of moves
+ * of the main line, or of one variation. The algorithm goes like that:
+ * * Start with the main line
+ * * For each move of a line
  * * print-out the move itself
- * * then the variations (one by one)
- * * then the next move of the main line
+ * * then the variations (one by one, each one is a line again)
  * @return the string of all moves
  */
 const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
@@ -19,17 +21,33 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
         return game.gameComment ? game.gameComment.comment : undefined
     }
 
-    const startVariation = function(move:PgnReaderMove):boolean {
-        return  move.variationLevel !== undefined && move.variationLevel > 0 &&
-            ( (typeof move.prev != "number") || (game.moves[move.prev].next !== move.index));
+    // The structure of pgn-reader has an index in each move, the parse tree of pgn-parser has not.
+    const isReaderStructure = function (): boolean {
+        return game.moves.length > 0 && typeof (game.moves[0] as PgnReaderMove).index === "number"
     }
 
-    const firstMove = function (move):boolean {
-        return typeof move.prev != "number"
+    // Reader structure: follow the links to the next move, starting with the given move
+    const followNext = function (start: PgnReaderMove): PgnWriterMove[] {
+        const line: PgnWriterMove[] = []
+        let move: PgnReaderMove | undefined = start
+        while (move) {
+            line.push(move)
+            move = move.next ? (game.moves[move.next] as PgnReaderMove) : undefined
+        }
+        return line
     }
 
-    const getMove = function (index):PgnReaderMove {
-        return game.moves[index]
+    const getMainLine = function (): PgnWriterMove[] {
+        if (isReaderStructure()) {
+            return followNext(game.moves[0] as PgnReaderMove)
+        }
+        return game.moves
+    }
+
+    // Each variation is either a list of moves (parse tree), or the first move of the variation (reader).
+    const getVariationLines = function (move: PgnWriterMove): PgnWriterMove[][] {
+        const variations: any[] = move.variations || []
+        return variations.map(variation => Array.isArray(variation) ? variation : followNext(variation))
     }
 
     // Prepend a space if necessary
@@ -53,15 +71,15 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
         writeComment(getGameComment(game), sb)
     }
 
-    const writeCommentMove = function(move:PgnReaderMove, sb) {
+    const writeCommentMove = function(move:PgnWriterMove, sb) {
         writeComment(move.commentMove, sb)
     }
 
-    const writeCommentAfter = function(move:PgnReaderMove, sb) {
+    const writeCommentAfter = function(move:PgnWriterMove, sb) {
         writeComment(move.commentAfter, sb)
     }
 
-    const writeCommentDiag = function(move:PgnReaderMove, sb) {
+    const writeCommentDiag = function(move:PgnWriterMove, sb) {
         let has_diags = (move) => {
             return move.commentDiag &&
                 ( ( move.commentDiag.colorArrows && move.commentDiag.colorArrows.length > 0 ) ||
@@ -93,19 +111,35 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
         }
     }
 
-    const writeMoveNumber = function (move:PgnReaderMove, sb) {
+    const writeMoveNumber = function (move:PgnWriterMove, moveNumber:number, isFirstInLine:boolean, sb) {
         prependSpace(sb)
         if (move.turn === "w") {
-            sb.append("" + move.moveNumber)
+            sb.append("" + moveNumber)
             sb.append(".")
-        } else if (firstMove(move) || startVariation(move)) {
-            sb.append("" + move.moveNumber)
+        } else if (isFirstInLine) {
+            sb.append("" + moveNumber)
             sb.append("...")
         }
     }
 
-    const writeNotation = function (move:PgnReaderMove, sb) {
-        function san(move: PgnReaderMove): string {
+    /**
+     * The number of the first move of the game: the full move number of the FEN (if the game starts there),
+     * else 1. Only used if the first move has no move number (pgn-parser sets it only if it is in the PGN).
+     */
+    const getStartMoveNumber = function (): number {
+        const fen: any = game.tags ? (game.tags as any)["FEN"] : undefined
+        const fenValue = fen && typeof fen === "object" ? fen.value : fen
+        if (typeof fenValue === "string") {
+            const fullMove = parseInt(fenValue.trim().split(/\s+/)[5], 10)
+            if (fullMove > 0) {
+                return fullMove
+            }
+        }
+        return 1
+    }
+
+    const writeNotation = function (move:PgnWriterMove, sb) {
+        function san(move: PgnWriterMove): string {
             function getFig (fig: string) {
                 if (fig === 'P') {
                     return ''
@@ -116,17 +150,23 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
             if (notation.notation && configuration.notation != 'long') { // notation is filled, no need to try to compute it again
                 return notation.notation; // move like O-O and O-O-O
             }
+            const from = (move as PgnReaderMove).from
+            const to = (move as PgnReaderMove).to
+            if (configuration.notation === 'long' && (!from || !to)) {
+                // The parse tree has no fields from and to, so the long notation cannot be computed
+                return notation.notation
+            }
             const fig = notation.fig ? getFig(notation.fig) : ''
             let disc = notation.disc ? notation.disc : ''
             const strike = notation.strike ? notation.strike : ''
             // Pawn moves with capture need the col as "discriminator"
             if (strike && !fig) { // Pawn capture
-                disc = move.from.substring(0,1)
+                disc = from.substring(0,1)
             }
             const check = notation.check ? notation.check : ''
             const prom = notation.promotion ? '=' + getFig(notation.promotion.substring(1,2)) : ''
             if (configuration.notation === 'long') {
-                return fig + move.from + (notation.strike ? strike : '-') + move.to + prom + check
+                return fig + from + (notation.strike ? strike : '-') + to + prom + check
             }
             return fig + disc + strike + notation.col + notation.row + prom + check
         }
@@ -134,7 +174,7 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
         sb.append(san(move))
     }
 
-    const writeNAGs = function(move:PgnReaderMove, sb) {
+    const writeNAGs = function(move:PgnWriterMove, sb) {
         if (move.nag) {
             move.nag.forEach(function(ele) {
                 sb.append(ele)
@@ -142,45 +182,55 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
         }
     }
 
-    const writeVariation = function (move:PgnReaderMove, sb) {
+    const writeVariation = function (line:PgnWriterMove[], startNumber:number, sb) {
         prependSpace(sb)
         sb.append("(")
-        writeMove(move, sb)
+        writeLine(line, startNumber, sb)
         prependSpace(sb)
         sb.append(")")
     }
 
-    const writeVariations = function (move:PgnReaderMove, sb) {
-        for (let i = 0; i < move.variations.length; i++) {
-            writeVariation(move.variations[i], sb)
-        }
-    }
-
-    const getNextMove = function (move:PgnReaderMove) {
-        return move.next ? getMove(move.next) : null
+    // A variation is the alternative for the given move, so it starts with the number of that move.
+    const writeVariations = function (move:PgnWriterMove, moveNumber:number, sb) {
+        getVariationLines(move).forEach(line => writeVariation(line, moveNumber, sb))
     }
 
     /**
      * Write the normalised notation: comment move, move number (if necessary),
      * comment before, move, NAGs, comment after, variations.
-     * Then go into recursion for the next move.
      * @param move the move in the exploded format
+     * @param moveNumber the number of the move (see getMoveNumber)
+     * @param isFirstInLine true for the first move of the main line or of a variation
      * @param sb the string builder to use
      */
-    const writeMove = function(move:PgnReaderMove|undefined|null, sb) {
-        if (move === null || move === undefined) {
-            return
-        }
+    const writeMove = function(move:PgnWriterMove, moveNumber:number, isFirstInLine:boolean, sb) {
         writeCommentMove(move, sb)
-        writeMoveNumber(move, sb)
+        writeMoveNumber(move, moveNumber, isFirstInLine, sb)
         writeNotation(move, sb)
         //write_check_or_mate(move, sb)    // not necessary if san from chess.src is used
         writeNAGs(move, sb)
         writeCommentAfter(move, sb)
         writeCommentDiag(move, sb)
-        writeVariations(move, sb)
-        const next = getNextMove(move)
-        writeMove(next, sb)
+        writeVariations(move, moveNumber, sb)
+    }
+
+    /**
+     * Write all moves of a line: the main line, or one variation.
+     * The number of a move is the one given in the move (always there if coming from pgn-reader). Otherwise it is
+     * computed: the first move of a line has the number given (start of the game, or the move it is the
+     * alternative for), a white move has the number of the move before plus 1, a black move the same.
+     * @param startNumber the number to use for the first move if it has none
+     */
+    const writeLine = function(line:PgnWriterMove[], startNumber:number, sb) {
+        let moveNumber = startNumber
+        line.forEach((move, index) => {
+            if (typeof move.moveNumber === "number") {
+                moveNumber = move.moveNumber
+            } else if (index > 0 && move.turn === "w") {
+                moveNumber = moveNumber + 1
+            }
+            writeMove(move, moveNumber, index === 0, sb)
+        })
     }
 
     const writeEndGame = function(game:PgnGame, sb) {
@@ -226,17 +276,16 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
         }
     }
 
-    const writePgn2 = function(game:PgnGame, move:PgnReaderMove, sb) {
+    const writePgn2 = function(game:PgnGame, line:PgnWriterMove[], sb) {
         writeTags(game, sb)
         writeGameComment(game, sb)
-        writeMove(move, sb)
+        writeLine(line, getStartMoveNumber(), sb)
         writeEndGame(game, sb)
         return sb.toString()
     }
 
     const sb = new StringBuilder()
-    let indexFirstMove = 0
-    return writePgn2(game, getMove(indexFirstMove), sb)
+    return writePgn2(game, getMainLine(), sb)
 }
 
 // Initializes a new instance of the StringBuilder class

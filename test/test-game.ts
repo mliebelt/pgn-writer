@@ -1,23 +1,19 @@
 import { suite } from 'uvu';
 import * as assert from 'uvu/assert';
+import * as fs from 'fs';
+import { parseGame } from "@mliebelt/pgn-parser";
 import { writeGame, PgnGame, PgnWriterConfiguration } from "../src";
-import { PgnReader } from "@mliebelt/pgn-reader";
 
-/* Utility function to have minimal test setup. Reads the input as usual, tests only the output then. */
+/* Utility function to have minimal test setup. Reads the input with pgn-parser, tests only the output then. */
 const parseWriteGame = function (input, config?:any) {
-    let reader = new PgnReader({ pgn: input})
-    let game:PgnGame = Object.assign({}, reader.games[0], { moves: reader.getMoves()}) as PgnGame
-    // game.moves = reader.getMoves()
-    return writeGame(game, config)
+    return writeGame(parseGame(input), config)
 }
 const parseWriteGameNoTags = function (input, config?:any) {
-    let reader = new PgnReader({ pgn: input})
-    let game = Object.assign({}, reader.games[0], { moves: reader.getMoves()}) as PgnGame
     let noTags:PgnWriterConfiguration = { tags: "no"}
-    return writeGame(game, {...config, ...noTags})
+    return writeGame(parseGame(input), {...config, ...noTags})
 }
 
-const oneGameSuite = suite('Base functionality of the reader without any configuration');
+const oneGameSuite = suite('Base functionality of the writer without any configuration');
 
 oneGameSuite('should write that game without configuration in the standard manner', () => {
     let res = parseWriteGameNoTags("1. e4 *");
@@ -123,9 +119,13 @@ specialCasesSuite.run()
 
 const writingResultsSuite = suite('When writing results of games');
 writingResultsSuite('should write result for empty game', () => {
-    let res = parseWriteGameNoTags('');
+    let res = parseWriteGameNoTags('*');
     assert.ok(res);
     assert.equal(res, '*');
+});
+
+writingResultsSuite('should write nothing for a game without moves and without result', () => {
+    assert.equal(writeGame({ moves: [] }), '');
 });
 
 // If this test is still pending, you might want to skip it like this
@@ -228,20 +228,63 @@ writingTagsSuite('should allow writing single tags without values', () => {
 writingTagsSuite.run()
 
 const differentConfigurationSuite = suite('When using different configuration');
-differentConfigurationSuite('should write long notation if requested', () => {
-    let reader = new PgnReader({ pgn: 'e4 e5 Nf3 Nc6'});
-    let game:PgnGame = Object.assign({}, reader.games[0], { moves: reader.getMoves() }) as PgnGame
-    let noTags: PgnWriterConfiguration = { tags: "no"};
-    noTags.notation = "long";
-    let res = writeGame(game, noTags);
-    assert.equal(res, '1. e2-e4 e7-e5 2. Ng1-f3 Nb8-c6');
-});
-
-differentConfigurationSuite('should write long notation if requested (in using the reader)', () => {
-    let reader = new PgnReader({ pgn: 'e4 e5 Nf3 Nc6'});
-    let noTags:PgnWriterConfiguration = { tags: "no", notation: "long"};
-    let res = reader.writePgn(noTags);
-    assert.equal(res, '1. e2-e4 e7-e5 2. Ng1-f3 Nb8-c6');
+differentConfigurationSuite('should write short notation if long notation is requested for a parse tree (no from and to)', () => {
+    let noTags: PgnWriterConfiguration = { tags: "no", notation: "long" };
+    let res = writeGame(parseGame('e4 e5 Nf3 Nc6'), noTags);
+    assert.equal(res, '1. e4 e5 2. Nf3 Nc6');
 });
 
 differentConfigurationSuite.run()
+
+const parseTreeSuite = suite('When writing the parse tree of pgn-parser');
+parseTreeSuite('should write variations, nested variations and numbers for black moves', () => {
+    let res = parseWriteGameNoTags('1. e4 e5 (1... c5 2. Nf3 (2. c3 d5) 2... d6) 2. Nf3 Nc6 (2... Nf6 3. Nxe5) 3. Bb5 a6 1-0');
+    assert.equal(res, '1. e4 e5 ( 1... c5 2. Nf3 ( 2. c3 d5 ) d6 ) 2. Nf3 Nc6 ( 2... Nf6 3. Nxe5 ) 3. Bb5 a6 1-0');
+});
+parseTreeSuite('should write several variations of the first move', () => {
+    let res = parseWriteGameNoTags('1. e4 (1. d4 d5 2. c4) (1. c4 e5) 1... e5 2. Nf3 *');
+    assert.equal(res, '1. e4 ( 1. d4 d5 2. c4 ) ( 1. c4 e5 ) e5 2. Nf3 *');
+});
+parseTreeSuite('should write comments, NAGs and diagram comments', () => {
+    let res = parseWriteGameNoTags('{Start} 1. e4! {good [%csl Gd4][%cal Ge2e4]} e5?! ({alt} 1... c5 $1) 2. Nf3 {x} *');
+    assert.equal(res, '{Start} 1. e4$1 {good} {[%csl Gd4][%cal Ge2e4]} e5$6 ( {alt} 1... c5$1 ) 2. Nf3 {x} *');
+});
+parseTreeSuite('should start with the number of a black move for a game with a black start position', () => {
+    let res = parseWriteGameNoTags('[SetUp "1"][FEN "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"] 1... d5 (1... c5 2. Nf3) 2. exd5 Qxd5 *');
+    assert.equal(res, '1... d5 ( 1... c5 2. Nf3 ) 2. exd5 Qxd5 *');
+});
+parseTreeSuite('should write the result of the tag when there are no moves', () => {
+    let res = parseWriteGameNoTags('*');
+    assert.equal(res, '*');
+});
+parseTreeSuite('should accept the result of parseGame directly (without any cast)', () => {
+    let game: PgnGame = parseGame('[White "A"] 1. e4 e5 *');
+    assert.equal(writeGame(game, { tags: "no" }), '1. e4 e5 *');
+});
+
+parseTreeSuite.run()
+
+/*
+ * Frozen output of pgn-reader (moves in one list, linked by index/next/prev), created once with pgn-reader.
+ * The writer has to keep on accepting that structure, because pgn-reader uses the writer.
+ * Each entry has the pgn, the game in the structure of the reader, and the expected output (short and long notation).
+ */
+const readerFixtures = JSON.parse(fs.readFileSync(__dirname + '/fixtures/reader-structure.json', 'utf8'));
+const readerStructureSuite = suite('When writing the structure of pgn-reader');
+Object.keys(readerFixtures).forEach(name => {
+    const fixture = readerFixtures[name];
+    readerStructureSuite('should write the same as before: ' + name, () => {
+        assert.equal(writeGame(fixture.game), fixture.expected);
+    });
+    readerStructureSuite('should write the long notation as before: ' + name, () => {
+        assert.equal(writeGame(fixture.game, { tags: "no", notation: "long" }), fixture.expectedLong);
+    });
+});
+readerStructureSuite('should write the same for the parse tree and the structure of the reader (short notation)', () => {
+    Object.keys(readerFixtures).forEach(name => {
+        const fixture = readerFixtures[name];
+        assert.equal(writeGame(parseGame(fixture.pgn)), fixture.expected, name);
+    });
+});
+
+readerStructureSuite.run()
