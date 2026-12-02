@@ -17,8 +17,12 @@ export const writeGame = function(game:PgnGame, configuration:PgnWriterConfigura
  * @return the string of all moves
  */
 const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
-    // The commands inside a comment, in a fixed order: colors first, then the clock/eval commands, then all unknown ones.
-    const KNOWN_COMMANDS = ["clk", "egt", "emt", "mct", "eval"]
+    // The commands inside a comment, in a fixed order: colors first, then `eval` and the clock commands (the order Lichess uses), then all unknown ones.
+    const KNOWN_COMMANDS = ["eval", "clk", "egt", "emt", "mct"]
+    // The parser reads `eval` as number, so `0.0` would be written as `0`. Whole numbers get `.0` (as Lichess does).
+    function commandValue(name:string, value:any):string {
+        return name === "eval" && typeof value === "number" && Number.isInteger(value) ? value.toFixed(1) : String(value)
+    }
     function commandsOf(diag:any):string[] {
         if (!diag) { return [] }
         const cmds:string[] = []
@@ -28,7 +32,7 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
         list("csl", diag.colorFields)
         list("cal", diag.colorArrows)
         KNOWN_COMMANDS.forEach(name => {
-            if (diag[name] !== undefined && diag[name] !== null) { cmds.push(`[%${name} ${diag[name]}]`) }
+            if (diag[name] !== undefined && diag[name] !== null) { cmds.push(`[%${name} ${commandValue(name, diag[name])}]`) }
         })
         Object.keys(diag).filter(k => k !== "comment" && k !== "colorFields" && k !== "colorArrows" && !KNOWN_COMMANDS.includes(k))
             .forEach(k => { if (diag[k] !== undefined && diag[k] !== null) { cmds.push(`[%${k} ${diag[k]}]`) } })
