@@ -247,7 +247,7 @@ parseTreeSuite('should write several variations of the first move', () => {
 });
 parseTreeSuite('should write comments, NAGs and diagram comments', () => {
     let res = parseWriteGameNoTags('{Start} 1. e4! {good [%csl Gd4][%cal Ge2e4]} e5?! ({alt} 1... c5 $1) 2. Nf3 {x} *');
-    assert.equal(res, '{Start} 1. e4$1 {good} {[%csl Gd4][%cal Ge2e4]} e5$6 ( {alt} 1... c5$1 ) 2. Nf3 {x} *');
+    assert.equal(res, '{Start} 1. e4$1 {good [%csl Gd4] [%cal Ge2e4]} e5$6 ( {alt} 1... c5$1 ) 2. Nf3 {x} *');
 });
 parseTreeSuite('should start with the number of a black move for a game with a black start position', () => {
     let res = parseWriteGameNoTags('[SetUp "1"][FEN "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"] 1... d5 (1... c5 2. Nf3) 2. exd5 Qxd5 *');
@@ -288,3 +288,36 @@ readerStructureSuite('should write the same for the parse tree and the structure
 });
 
 readerStructureSuite.run()
+
+const commandsSuite = suite('Commands inside comments (#366)');
+const cmdCases: [string, string][] = [
+    ['1. e4 {[%csl Ga4,Rb5]} *', '1. e4 {[%csl Ga4,Rb5]} *'],
+    ['1. e4 {[%cal Ge2e4]} *', '1. e4 {[%cal Ge2e4]} *'],
+    ['1. e4 {c1 [%csl Ga4]} *', '1. e4 {c1 [%csl Ga4]} *'],
+    ['1. e4 {c1 [%clk 0:05:00] [%eval 0.3]} *', '1. e4 {c1 [%clk 0:05:00] [%eval 0.3]} *'],
+    ['1. e4 {[%emt 0:00:05]} *', '1. e4 {[%emt 0:00:05]} *'],
+    ['1. e4 {[%csl Ga4][%cal Ge2e4]} *', '1. e4 {[%csl Ga4] [%cal Ge2e4]} *'],
+    ['1. e4 {[%foo 1] [%csl Ga4]} *', '1. e4 {[%csl Ga4] [%foo 1]} *'],
+    ['1. e4 {a} {b [%emt 0:00:05]} *', '1. e4 {a b [%emt 0:00:05]} *'],
+    ['1. e4 {[%clk 0:05:00]} e5 {[%clk 0:04:58]} *', '1. e4 {[%clk 0:05:00]} e5 {[%clk 0:04:58]} *'],
+    ['{g [%cal Ge2e4]} 1. e4 *', '{g [%cal Ge2e4]} 1. e4 *'],
+    ['1. e4 {plain} *', '1. e4 {plain} *'],
+];
+cmdCases.forEach(([input, expected]) => {
+    commandsSuite('should write one comment for: ' + input, () => {
+        assert.equal(parseWriteGameNoTags(input), expected);
+    });
+});
+const sorted = (o) => o ? Object.fromEntries(Object.entries(o).sort()) : o;
+const stripPositions = (g) => JSON.stringify(g.moves.map(function m(x) { return { d: sorted(x.commentDiag), a: x.commentAfter, v: x.variations.map(v => v.map(m)) } }).concat(sorted(g.gameComment)));
+cmdCases.forEach(([input]) => {
+    commandsSuite('should keep commands and text in a round trip for: ' + input, () => {
+        const first = parseGame(input);
+        const second = parseGame(writeGame(first, { tags: "no" }));
+        assert.equal(stripPositions(second), stripPositions(first));
+    });
+});
+commandsSuite('should write the commands inside variations as well', () => {
+    assert.equal(parseWriteGameNoTags('1. e4 e5 (1... c5 {x [%clk 0:01:00]}) *'), '1. e4 e5 ( 1... c5 {x [%clk 0:01:00]} ) *');
+});
+commandsSuite.run()

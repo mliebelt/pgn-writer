@@ -5,6 +5,16 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 The entries for the versions up to 1.0.5 were written later from the history of the repository.
 
+## Not released
+
+### Changed
+
+* Commands inside a comment (`[%csl]`, `[%cal]`, `[%clk]`, `[%egt]`, `[%emt]`, `[%mct]`, `[%eval]` and unknown ones the parser keeps) are written together with the text as **one** comment, separated by a space: `{good [%csl Gd4] [%cal Ge2e4]}` (was `{good} {[%csl Gd4][%cal Ge2e4]}`). The text is `commentAfter`, then come the commands in a fixed order.
+
+### Fixed
+
+* [#366](https://github.com/mliebelt/pgn-writer/issues/366) Commands in comments: no empty `[%csl ]` / `[%cal ]` any more, `[%clk]`, `[%eval]`, `[%emt]` and the other commands are not lost, a game comment keeps its commands
+
 ## [1.1.0](https://www.npmjs.com/package/@mliebelt/pgn-writer/v/1.1.0) 26-11-30
 
 ### Changed
