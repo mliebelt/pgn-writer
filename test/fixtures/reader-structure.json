@@ -766,8 +766,8 @@
    ],
    "messages": []
   },
-  "expected": "[Result \"*\"]\n\n{Start} 1. e4$1 {good} {[%csl Gd4][%cal Ge2e4]} e5$6 ( {alt} 1... c5$1 ) 2. Nf3 {x} *",
-  "expectedLong": "{Start} 1. e2-e4$1 {good} {[%csl Gd4][%cal Ge2e4]} e7-e5$6 ( {alt} 1... c7-c5$1 ) 2. Ng1-f3 {x} *"
+  "expected": "[Result \"*\"]\n\n{Start} 1. e4$1 {good [%csl Gd4] [%cal Ge2e4]} e5$6 ( {alt} 1... c5$1 ) 2. Nf3 {x} *",
+  "expectedLong": "{Start} 1. e2-e4$1 {good [%csl Gd4] [%cal Ge2e4]} e7-e5$6 ( {alt} 1... c7-c5$1 ) 2. Ng1-f3 {x} *"
  },
  "blackStartsFen": {
   "pgn": "[SetUp \"1\"][FEN \"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1\"] 1... d5 (1... c5 2. Nf3) 2. exd5 Qxd5 *",

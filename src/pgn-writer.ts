@@ -17,8 +17,33 @@ export const writeGame = function(game:PgnGame, configuration:PgnWriterConfigura
  * @return the string of all moves
  */
 const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
+    // The commands inside a comment, in a fixed order: colors first, then the clock/eval commands, then all unknown ones.
+    const KNOWN_COMMANDS = ["clk", "egt", "emt", "mct", "eval"]
+    function commandsOf(diag:any):string[] {
+        if (!diag) { return [] }
+        const cmds:string[] = []
+        const list = (name:string, values:any) => {
+            if (Array.isArray(values) && values.length > 0) { cmds.push(`[%${name} ${values.join(",")}]`) }
+        }
+        list("csl", diag.colorFields)
+        list("cal", diag.colorArrows)
+        KNOWN_COMMANDS.forEach(name => {
+            if (diag[name] !== undefined && diag[name] !== null) { cmds.push(`[%${name} ${diag[name]}]`) }
+        })
+        Object.keys(diag).filter(k => k !== "comment" && k !== "colorFields" && k !== "colorArrows" && !KNOWN_COMMANDS.includes(k))
+            .forEach(k => { if (diag[k] !== undefined && diag[k] !== null) { cmds.push(`[%${k} ${diag[k]}]`) } })
+        return cmds
+    }
+    // The text and the commands of a comment are written as one comment: `{text [%clk 0:05:00] [%csl Ga4]}`.
+    function commentWithCommands(text:string|undefined|null, diag:any):string|undefined|null {
+        const cmds = commandsOf(diag)
+        if (cmds.length === 0) { return text }
+        const prefix = text ? (/\s$/.test(text) ? text : text + " ") : ""
+        return prefix + cmds.join(" ")
+    }
+
     function getGameComment(game:PgnGame):string|undefined {
-        return game.gameComment ? game.gameComment.comment : undefined
+        return game.gameComment ? commentWithCommands(game.gameComment.comment, game.gameComment) as string|undefined : undefined
     }
 
     // The structure of pgn-reader has an index in each move, the parse tree of pgn-parser has not.
@@ -75,40 +100,9 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
         writeComment(move.commentMove, sb)
     }
 
+    // The text is `commentAfter` (`commentDiag.comment` has the same text), the commands come from `commentDiag`.
     const writeCommentAfter = function(move:PgnWriterMove, sb) {
-        writeComment(move.commentAfter, sb)
-    }
-
-    const writeCommentDiag = function(move:PgnWriterMove, sb) {
-        let has_diags = (move) => {
-            return move.commentDiag &&
-                ( ( move.commentDiag.colorArrows && move.commentDiag.colorArrows.length > 0 ) ||
-                    ( move.commentDiag.colorFields && move.commentDiag.colorFields.length > 0 )
-                )
-        }
-        let arrows = (move) => { return move.commentDiag.colorArrows || [] }
-        let fields = (move) => { return move.commentDiag.colorFields || [] }
-
-        if (has_diags(move)) {
-            let sbdiags = new StringBuilder()
-            let first = true
-            sbdiags.append("[%csl ")
-            fields(move).forEach( (field) => {
-                ! first ? sbdiags.append(",") : sbdiags.append("")
-                first = false
-                sbdiags.append(field)
-            })
-            sbdiags.append("]")
-            first = true
-            sbdiags.append("[%cal ")
-            arrows(move).forEach( (arrow) => {
-                ! first ? sbdiags.append(",") : sbdiags.append("")
-                first = false
-                sbdiags.append(arrow)
-            })
-            sbdiags.append("]")
-            writeComment(sbdiags.toString(), sb)
-        }
+        writeComment(commentWithCommands(move.commentAfter, move.commentDiag), sb)
     }
 
     const writeMoveNumber = function (move:PgnWriterMove, moveNumber:number, isFirstInLine:boolean, sb) {
@@ -210,7 +204,6 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
         //write_check_or_mate(move, sb)    // not necessary if san from chess.src is used
         writeNAGs(move, sb)
         writeCommentAfter(move, sb)
-        writeCommentDiag(move, sb)
         writeVariations(move, moveNumber, sb)
     }
 
