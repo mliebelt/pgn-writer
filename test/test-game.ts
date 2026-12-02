@@ -81,10 +81,13 @@ oneGameSuite('should write game termination if there', () => {
     assert.equal(res, '1. e4 1-0');
 });
 
-oneGameSuite('should write NAGs in $-notation only', () => {
+oneGameSuite('should write NAGs as symbols by default (move suffix annotations attached to the move)', () => {
     let res = parseWriteGameNoTags("1. e4! e5? 2. Nf3!! Nc6?? 1-0");
-    assert.ok(res);
-    assert.equal(res, '1. e4$1 e5$2 2. Nf3$3 Nc6$4 1-0');
+    assert.equal(res, '1. e4! e5? 2. Nf3!! Nc6?? 1-0');
+});
+oneGameSuite('should write NAGs in $-notation only with the option nags: standard', () => {
+    let res = parseWriteGameNoTags("1. e4! e5? 2. Nf3!! Nc6?? 1-0", { nags: "standard" });
+    assert.equal(res, '1. e4 $1 e5 $2 2. Nf3 $3 Nc6 $4 1-0');
 });
 
 oneGameSuite('should read position and have correct move number then', () => {
@@ -92,7 +95,7 @@ oneGameSuite('should read position and have correct move number then', () => {
         '[SetUp "1"]\n\n f5 Kh8?? f6 gxf6 exf6 { Black resigns. } 1-0');
     assert.ok(res);
     assert.equal(res, '[Result "1-0"]\n[FEN "rn3rk1/1b2qppp/p3p3/1pn1P3/3N1PQ1/1BN5/PP4PP/R4RK1 w - - 0 15"]\n' +
-        '[SetUp "1"]\n\n15. f5 Kh8$4 16. f6 gxf6 17. exf6 { Black resigns. } 1-0');
+        '[SetUp "1"]\n\n15. f5 Kh8?? 16. f6 gxf6 17. exf6 { Black resigns. } 1-0');
 });
 
 oneGameSuite('should have header mapped to FEN', () => {
@@ -247,7 +250,7 @@ parseTreeSuite('should write several variations of the first move', () => {
 });
 parseTreeSuite('should write comments, NAGs and diagram comments', () => {
     let res = parseWriteGameNoTags('{Start} 1. e4! {good [%csl Gd4][%cal Ge2e4]} e5?! ({alt} 1... c5 $1) 2. Nf3 {x} *');
-    assert.equal(res, '{Start} 1. e4$1 {good [%csl Gd4] [%cal Ge2e4]} e5$6 ( {alt} 1... c5$1 ) 2. Nf3 {x} *');
+    assert.equal(res, '{Start} 1. e4! {good [%csl Gd4] [%cal Ge2e4]} e5?! ( {alt} 1... c5! ) 2. Nf3 {x} *');
 });
 parseTreeSuite('should start with the number of a black move for a game with a black start position', () => {
     let res = parseWriteGameNoTags('[SetUp "1"][FEN "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"] 1... d5 (1... c5 2. Nf3) 2. exd5 Qxd5 *');

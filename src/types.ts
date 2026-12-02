@@ -21,9 +21,14 @@ export type Field = 'a0' | `${File}${Rank}`
 export type GameComment = { comment?: string, colorArrows?: string[], colorFields?: string[], clk?: string, eval?: string }
 export type Color = 'w' | 'b'
 
+import type { ConfigurationNagsValues } from "./nags"
+export type { ConfigurationNagsValues } from "./nags"
+
 export type ConfigurationTagsValues = "no" | "7r" | "known" | "all"
 export type PgnWriterConfiguration = {
     tags?: ConfigurationTagsValues,
+    /** How NAGs are written: `lichess` (default, the symbols of Lichess / pgn-viewer), `core` (only `! ? !! ?? !? ?!`), `all` (all symbols the parser reads), `standard` (always `$<number>`) */
+    nags?: ConfigurationNagsValues,
     notation?: string
 }
 
