@@ -30,3 +30,27 @@ import {writeGame} from '@mliebelt/pgn-writer'
 let game = new PgnReader({ pgn: '1. e4 *', ... }).getGame(0)
 let resultPGN = writeGame(game, { config2: 'param', ... })
 ```
+
+## Configuration
+
+### `nags`: how NAGs are written
+
+| Value | Written as symbol | Everything else |
+|---|---|---|
+| `lichess` (default) | the glyphs of the NAG palette of Lichess / pgn-viewer: `! ? !! ?? !? ?!`, `□ = ∞ ⩲ ⩱ ± ∓ +- -+`, `⨀ ⟳ ↑ → =∞ ⇆ ⊕ ∆`, `N` | `$<number>` |
+| `core` | only the move suffix annotations `! ? !! ?? !? ?!` (`$1` - `$6`) | `$<number>` |
+| `all` | all NAGs that `pgn-parser` reads as symbols (additionally `○ ∇ ⌓ <= == RR ⇔ ⇗ ⊞ ⟫ ⟪ ✕ ⊥`) | `$<number>` |
+| `standard` | none | `$<number>` (the export format of the PGN specification) |
+
+Rules (the same for all values):
+
+* A move suffix annotation (`$1` - `$6`) is attached directly to the move (`e4!`), but only if it is the first NAG of the move. Only one can be written this way, the others are written as `$<number>`.
+* Every other NAG is separated by one space: `e4! ⩲`, `e4 $14`, `e4 ± $1`. A glyph directly behind the move could be read as a check sign (`e4+-`).
+* A symbol is only used if `pgn-parser` reads it as the same NAG again. Glyphs of the Black variants (`$23` has the same glyph `⨀` as `$22`) are not used, so `$22` is written as `⨀`, but `$23` stays `$23`.
+* The result is read by `pgn-parser` as the same NAGs for all values (tested for all numbers from 0 to 255).
+
+```
+writeGame(game)                       // 1. e4! ⩲ e5?? *
+writeGame(game, { nags: 'core' })     // 1. e4! $14 e5?? *
+writeGame(game, { nags: 'standard' }) // 1. e4 $1 $14 e5 $4 *
+```

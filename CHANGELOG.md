@@ -9,6 +9,8 @@ The entries for the versions up to 1.0.5 were written later from the history of 
 
 ### Changed
 
+* [#365](https://github.com/mliebelt/pgn-writer/issues/365) **Output of NAGs changed**: new option `nags` (`lichess` (default), `core`, `all`, `standard`). By default the NAGs are written as symbols as Lichess and pgn-viewer show them (`e4!`, `e5 ±`), with `nags: 'standard'` always as `$<number>`. A move suffix annotation (`$1` - `$6`) is attached to the move (only the first NAG), every other NAG is separated by one space (before: `e4$1$14`, now `e4! ⩲` or `e4 $1 $14`). A symbol is only written if `pgn-parser` (1.5.0) reads it as the same NAG again. Details in the README.
+* Update to `pgn-parser` 1.5.0 (reads more NAG glyphs, `↑` / `→` fixed).
 * Commands inside a comment (`[%csl]`, `[%cal]`, `[%clk]`, `[%egt]`, `[%emt]`, `[%mct]`, `[%eval]` and unknown ones the parser keeps) are written together with the text as **one** comment, separated by a space: `{good [%csl Gd4] [%cal Ge2e4]}` (was `{good} {[%csl Gd4][%cal Ge2e4]}`). The text is `commentAfter`, then come the commands in a fixed order (`eval` before `clk`, as Lichess writes them). A whole-number `eval` is written with one decimal (`[%eval 0.0]`, not `[%eval 0]`).
 
 ### Fixed

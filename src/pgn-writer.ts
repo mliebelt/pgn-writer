@@ -1,4 +1,5 @@
 import {PgnGame, PgnReaderMove, PgnWriterConfiguration, PgnWriterMove} from "./types";
+import {isSuffixNag, NAG_SYMBOLS} from "./nags";
 
 export const writeGame = function(game:PgnGame, configuration:PgnWriterConfiguration = {}) {
     return writePgn(game, configuration)
@@ -172,12 +173,21 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
         sb.append(san(move))
     }
 
+    // A move suffix annotation (`$1` - `$6`) is attached directly to the move, and only if it is the first NAG.
+    // All other NAGs are separated by one space, as symbol (depending on the option `nags`) or as `$<number>`.
     const writeNAGs = function(move:PgnWriterMove, sb) {
-        if (move.nag) {
-            move.nag.forEach(function(ele) {
-                sb.append(ele)
-            })
-        }
+        const symbols = NAG_SYMBOLS[configuration.nags ?? "lichess"] ?? NAG_SYMBOLS.lichess
+        ;(move.nag ?? []).forEach((nag, index) => {
+            const match = /^\$(\d+)$/.exec(nag)
+            const num = match ? Number(match[1]) : NaN
+            const symbol = symbols[num]
+            if (symbol !== undefined && index === 0 && isSuffixNag(num)) {
+                sb.append(symbol)
+            } else {
+                prependSpace(sb)
+                sb.append(symbol !== undefined && !isSuffixNag(num) ? symbol : nag)
+            }
+        })
     }
 
     const writeVariation = function (line:PgnWriterMove[], startNumber:number, sb) {
