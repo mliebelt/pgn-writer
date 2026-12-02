@@ -9,7 +9,7 @@ The entries for the versions up to 1.0.5 were written later from the history of 
 
 ### Changed
 
-* Commands inside a comment (`[%csl]`, `[%cal]`, `[%clk]`, `[%egt]`, `[%emt]`, `[%mct]`, `[%eval]` and unknown ones the parser keeps) are written together with the text as **one** comment, separated by a space: `{good [%csl Gd4] [%cal Ge2e4]}` (was `{good} {[%csl Gd4][%cal Ge2e4]}`). The text is `commentAfter`, then come the commands in a fixed order.
+* Commands inside a comment (`[%csl]`, `[%cal]`, `[%clk]`, `[%egt]`, `[%emt]`, `[%mct]`, `[%eval]` and unknown ones the parser keeps) are written together with the text as **one** comment, separated by a space: `{good [%csl Gd4] [%cal Ge2e4]}` (was `{good} {[%csl Gd4][%cal Ge2e4]}`). The text is `commentAfter`, then come the commands in a fixed order (`eval` before `clk`, as Lichess writes them). A whole-number `eval` is written with one decimal (`[%eval 0.0]`, not `[%eval 0]`).
 
 ### Fixed
 
