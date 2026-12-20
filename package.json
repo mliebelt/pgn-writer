@@ -35,7 +35,7 @@
     "@rollup/plugin-node-resolve": "^16.0.0",
     "@types/node": "^26.0.0",
     "esbuild": "^0.28.0",
-    "rollup": "^4.9.4",
+    "rollup": "^5.0.1",
     "rollup-plugin-dts": "^6.1.0",
     "ts-loader": "^9.2.6",
     "ts-node": "^10.4.0",
