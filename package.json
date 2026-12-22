@@ -37,7 +37,7 @@
     "esbuild": "^0.28.0",
     "rollup": "^4.9.4",
     "rollup-plugin-dts": "^6.1.0",
-    "ts-loader": "^9.2.6",
+    "ts-loader": "^10.0.0",
     "ts-node": "^10.4.0",
     "typescript": "^6.0.3",
     "uvu": "^0.5.6"
