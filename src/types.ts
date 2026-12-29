@@ -27,6 +27,8 @@ export type { ConfigurationNagsValues } from "./nags"
 export type ConfigurationTagsValues = "no" | "7r" | "known" | "all"
 export type PgnWriterConfiguration = {
     tags?: ConfigurationTagsValues,
+    /** Combine adjacent comments (default), or preserve the parser's separate blocks. */
+    comments?: 'merged' | 'separate',
     /** How NAGs are written: `lichess` (default, the symbols of Lichess / pgn-viewer), `core` (only `! ? !! ?? !? ?!`), `all` (all symbols the parser reads), `standard` (always `$<number>`) */
     nags?: ConfigurationNagsValues,
     notation?: string
@@ -55,11 +57,19 @@ export type PgnReaderMove = {
 export type SevenRoosterTagKeys = 'Event'|'Site'|'Round'|'White'|'Black'|'Result|Date'
 export type Tags = { string: string }
 
+/** The separate-comment parse tree, without a runtime or type dependency on pgn-parser. */
+type SeparateMove = Omit<PgnMove, 'commentDiag' | 'commentMove' | 'commentAfter' | 'variations'> & {
+    commentDiag?: GameComment[],
+    commentMove?: string[],
+    commentAfter?: string[],
+    variations: SeparateMove[][]
+}
+
 /** A move as written by the writer: either from the parse tree of pgn-parser, or from pgn-reader. */
-export type PgnWriterMove = PgnMove | PgnReaderMove
+export type PgnWriterMove = PgnMove | SeparateMove | PgnReaderMove
 
 export type PgnGame = {
     tags?: Tags | PgnTags,
-    gameComment?: GameComment,
+    gameComment?: GameComment | GameComment[],
     moves: PgnWriterMove[]
 }

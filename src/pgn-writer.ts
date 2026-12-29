@@ -1,4 +1,4 @@
-import {PgnGame, PgnReaderMove, PgnWriterConfiguration, PgnWriterMove} from "./types";
+import {GameComment, PgnGame, PgnReaderMove, PgnWriterConfiguration, PgnWriterMove} from "./types";
 import {isSuffixNag, NAG_SYMBOLS} from "./nags";
 
 export const writeGame = function(game:PgnGame, configuration:PgnWriterConfiguration = {}) {
@@ -47,8 +47,21 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
         return prefix + cmds.join(" ")
     }
 
-    function getGameComment(game:PgnGame):string|undefined {
-        return game.gameComment ? commentWithCommands(game.gameComment.comment, game.gameComment) as string|undefined : undefined
+    // Match the parser's merged representation: concatenate color lists and
+    // join repeated text or command fields with one space at each boundary.
+    function mergeComments(comments: GameComment[]): GameComment {
+        const merged: Record<string, string | string[]> = Object.create(null)
+        for (const comment of comments) {
+            for (const [name, value] of Object.entries(comment)) {
+                const previous = merged[name]
+                if (Array.isArray(value)) {
+                    merged[name] = Array.isArray(previous) ? previous.concat(value) : value
+                } else if (value != null) {
+                    merged[name] = previous ? String(previous).trimEnd() + " " + String(value).trimStart() : value
+                }
+            }
+        }
+        return merged
     }
 
     // The structure of pgn-reader has an index in each move, the parse tree of pgn-parser has not.
@@ -97,17 +110,43 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
         sb.append("}")
     }
 
-    const writeGameComment = function (game, sb) {
-        writeComment(getGameComment(game), sb)
+    const writeComments = function (comments: GameComment[], sb) {
+        const blocks = configuration.comments === 'separate' ? comments : [mergeComments(comments)]
+        for (const block of blocks) {
+            writeComment(commentWithCommands(block.comment, block), sb)
+        }
+    }
+
+    const writeText = function (text: string | string[] | undefined, sb) {
+        if (Array.isArray(text)) {
+            writeComments(text.map(comment => ({comment})), sb)
+        } else {
+            writeComment(text, sb)
+        }
+    }
+
+    const writeGameComment = function (game: PgnGame, sb) {
+        if (Array.isArray(game.gameComment)) {
+            writeComments(game.gameComment, sb)
+        } else if (game.gameComment) {
+            writeComment(commentWithCommands(game.gameComment.comment, game.gameComment), sb)
+        }
     }
 
     const writeCommentMove = function(move:PgnWriterMove, sb) {
-        writeComment(move.commentMove, sb)
+        writeText(move.commentMove, sb)
     }
 
-    // The text is `commentAfter` (`commentDiag.comment` has the same text), the commands come from `commentDiag`.
     const writeCommentAfter = function(move:PgnWriterMove, sb) {
-        writeComment(commentWithCommands(move.commentAfter, move.commentDiag), sb)
+        // Command-only blocks have no entry in commentAfter, so the two
+        // arrays cannot be paired by index.
+        if (Array.isArray(move.commentDiag) && move.commentDiag.length) {
+            writeComments(move.commentDiag, sb)
+        } else if (Array.isArray(move.commentAfter)) {
+            writeText(move.commentAfter, sb)
+        } else {
+            writeComment(commentWithCommands(move.commentAfter, move.commentDiag), sb)
+        }
     }
 
     const writeMoveNumber = function (move:PgnWriterMove, moveNumber:number, isFirstInLine:boolean, sb) {

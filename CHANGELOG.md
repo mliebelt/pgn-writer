@@ -9,6 +9,8 @@ The entries for the versions up to 1.0.5 were written later from the history of 
 
 ### Changed
 
+* [#387](https://github.com/mliebelt/pgn-writer/issues/387) Accept separate comment arrays from `pgn-parser` 1.6.0. Use `comments: 'separate'` to preserve comment blocks or keep the default `'merged'` output.
+
 ### Fixed
 
 ## [1.2.0](https://www.npmjs.com/package/@mliebelt/pgn-writer/v/1.2.0) 26-12-02
