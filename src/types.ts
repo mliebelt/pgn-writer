@@ -23,6 +23,8 @@ export type Color = 'w' | 'b'
 
 import type { ConfigurationNagsValues } from "./nags"
 export type { ConfigurationNagsValues } from "./nags"
+import type { SupportedLocales } from "./i18n"
+export type { PieceLetters, SupportedLocales } from "./i18n"
 
 export type ConfigurationTagsValues = "no" | "7r" | "known" | "all"
 export type PgnWriterConfiguration = {
@@ -31,6 +33,8 @@ export type PgnWriterConfiguration = {
     comments?: 'merged' | 'separate',
     /** How NAGs are written: `lichess` (default, the symbols of Lichess / pgn-viewer), `core` (only `! ? !! ?? !? ?!`), `all` (all symbols the parser reads), `standard` (always `$<number>`) */
     nags?: ConfigurationNagsValues,
+    /** Target language / locale for piece letters in move notation (default `'en'`). */
+    locale?: SupportedLocales | (string & {}),
     notation?: string
 }
 

@@ -18,8 +18,12 @@
     "README.md",
     "LICENSE",
     "lib/index.umd.js",
-    "lib/index.umd.d.ts"
+    "lib/index.umd.d.ts",
+    "bin/*"
   ],
+  "bin": {
+    "pgn-writer": "bin/pgn-writer.js"
+  },
   "author": "mliebelt",
   "license": "Apache-2.0",
   "repository": {

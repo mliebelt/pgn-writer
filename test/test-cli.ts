@@ -1,0 +1,105 @@
+import { suite } from 'uvu';
+import * as assert from 'uvu/assert';
+import * as fs from 'fs';
+import * as os from 'os';
+import * as path from 'path';
+import { execFileSync } from 'child_process';
+import { parseGame, parseGames } from '@mliebelt/pgn-parser';
+
+const cliPath = path.resolve(__dirname, '../bin/pgn-writer.js');
+// Require CLI helper module directly for unit-testing argument parsing.
+const cli = require(cliPath);
+
+const runCli = (args: string[], stdin?: string): string =>
+    execFileSync(process.execPath, [cliPath, ...args], {
+        input: stdin,
+        encoding: 'utf8',
+        stdio: ['pipe', 'pipe', 'pipe'],
+    });
+
+const cliSuite = suite('CLI pgn-writer (#4)');
+
+cliSuite('should parse CLI options including --locale / -l', () => {
+    const parsed = cli.processArguments(['node', 'pgn-writer', '-l', 'de', '-t', 'no', '-n', 'standard', '--notation=long', '-c', 'separate', 'game.json']);
+    assert.equal(parsed.config, {
+        locale: 'de',
+        tags: 'no',
+        nags: 'standard',
+        notation: 'long',
+        comments: 'separate',
+    });
+    assert.equal(parsed.files, ['game.json']);
+    assert.is(parsed.options.help, false);
+});
+
+cliSuite('should default to stdin when no files are provided and support "--"', () => {
+    const parsed = cli.processArguments(['node', 'pgn-writer', '--locale=fr']);
+    assert.equal(parsed.files, [0]);
+    assert.equal(parsed.config, { locale: 'fr' });
+
+    const withDoubleDash = cli.processArguments(['node', 'pgn-writer', '-l', 'es', '--', '-file.json']);
+    assert.equal(withDoubleDash.files, ['-file.json']);
+});
+
+cliSuite('should reject unknown options, missing values, and unsupported locales', () => {
+    assert.throws(() => cli.processArguments(['node', 'pgn-writer', '--unknown']), /Unknown option/);
+    assert.throws(() => cli.processArguments(['node', 'pgn-writer', '-l']), /Missing value/);
+    assert.throws(() => cli.processArguments(['node', 'pgn-writer', '--locale', 'xx']), /Unknown locale/);
+});
+
+cliSuite('should print help with --help', () => {
+    const out = runCli(['--help']);
+    assert.ok(out.includes('USAGE:'));
+    assert.ok(out.includes('--locale'));
+});
+
+cliSuite('should write single game JSON from a file with target locale', () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pgn-writer-cli-'));
+    try {
+        const filePath = path.join(tmpDir, 'game.json');
+        const game = parseGame('[White "Alice"] 1. e4 e5 2. Nf3 Nc6 3. Bb5 *');
+        fs.writeFileSync(filePath, JSON.stringify(game), 'utf8');
+
+        const out = runCli(['--locale', 'de', '--tags', 'no', filePath]);
+        assert.equal(out.trim(), '1. e4 e5 2. Sf3 Sc6 3. Lb5 *');
+    } finally {
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+});
+
+cliSuite('should write an array of games from stdin (pgn-parser CLI output) with -l', () => {
+    const games = parseGames('[White "A"]\n\n1. Nf3 d5 *\n\n[White "B"]\n\n1. e4 c5 2. Bc4 *');
+    const out = runCli(['-l', 'fr'], JSON.stringify(games));
+    assert.equal(
+        out.trim(),
+        '[White "A"]\n[Result "*"]\n\n1. Cf3 d5 *\n\n[White "B"]\n[Result "*"]\n\n1. e4 c5 2. Fc4 *'
+    );
+});
+
+cliSuite('should support explicit "-" stdin argument and exit non-zero on invalid locale or JSON', () => {
+    const game = parseGame('1. Qe2+ *');
+    const out = runCli(['--locale=es', '-t', 'no', '-'], JSON.stringify(game));
+    assert.equal(out.trim(), '1. De2+ *');
+
+    let badLocaleErr: any;
+    try {
+        runCli(['-l', 'invalid-loc'], JSON.stringify(game));
+    } catch (err) {
+        badLocaleErr = err;
+    }
+    assert.ok(badLocaleErr);
+    assert.is(badLocaleErr.status, 1);
+    assert.ok(String(badLocaleErr.stderr).includes('Unknown locale'));
+
+    let badJsonErr: any;
+    try {
+        runCli(['-l', 'de'], '{not-json');
+    } catch (err) {
+        badJsonErr = err;
+    }
+    assert.ok(badJsonErr);
+    assert.is(badJsonErr.status, 1);
+    assert.ok(String(badJsonErr.stderr).includes('Invalid JSON'));
+});
+
+cliSuite.run();
