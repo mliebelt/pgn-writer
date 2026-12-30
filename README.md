@@ -33,6 +33,14 @@ let resultPGN = writeGame(game, { config2: 'param', ... })
 
 ## Configuration
 
+### `tags`
+
+All tags are written by default. Use `'no'` to omit them. The values `'7r'` and `'known'` are accepted by the type, but not implemented yet: they write all tags, like `'all'`.
+
+### `notation`
+
+Use `'long'` to write moves like `Ng1-f3`. This needs the fields `from` and `to` in each move, which only `pgn-reader` sets. For the parse tree of `pgn-parser` the short notation is written instead, without a warning.
+
 ### `comments`
 
 The default, `'merged'`, writes adjacent comments as a single block.
@@ -82,6 +90,10 @@ Sets the language used for piece letters (`K`, `Q`, `R`, `B`, `N`) in move notat
 writeGame(game, { tags: 'no', locale: 'de' }) // 1. e4 e5 2. Sf3 Sc6 3. Lb5 *
 ```
 
+* Region subtags and casing are normalized: `de-DE`, `fr_FR` and `DE` work as well.
+* For an unknown locale, `writeGame` falls back to English without a warning. Use `isSupportedLocale(locale)` to check it first. The CLI reports an error instead.
+* Standard PGN uses the English piece letters. Translated output is meant for people to read: `pgn-parser` cannot read it back (see [pgn-parser#112](https://github.com/mliebelt/pgn-parser/issues/112)), and other programs may fail as well.
+
 ## CLI
 
 `pgn-writer` converts PGN JSON (single game or array of games, e.g. from `@mliebelt/pgn-parser`) back to PGN:
@@ -90,3 +102,5 @@ writeGame(game, { tags: 'no', locale: 'de' }) // 1. e4 e5 2. Sf3 Sc6 3. Lb5 *
 pgn-parser game.pgn | pgn-writer --locale de
 pgn-writer -l fr game.json
 ```
+
+See `pgn-writer --help` for all options. `--notation long` has no effect on the output of `pgn-parser` (see [`notation`](#notation)).
