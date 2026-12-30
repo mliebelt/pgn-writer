@@ -28,13 +28,15 @@ export type { PieceLetters, SupportedLocales } from "./i18n"
 
 export type ConfigurationTagsValues = "no" | "7r" | "known" | "all"
 export type PgnWriterConfiguration = {
+    /** `no` omits the tags, every other value writes all tags (`7r` and `known` are not implemented yet) */
     tags?: ConfigurationTagsValues,
     /** Combine adjacent comments (default), or preserve the parser's separate blocks. */
     comments?: 'merged' | 'separate',
     /** How NAGs are written: `lichess` (default, the symbols of Lichess / pgn-viewer), `core` (only `! ? !! ?? !? ?!`), `all` (all symbols the parser reads), `standard` (always `$<number>`) */
     nags?: ConfigurationNagsValues,
-    /** Target language / locale for piece letters in move notation (default `'en'`). */
+    /** Target language / locale for piece letters in move notation (default `'en'`). Unknown locales fall back to English. */
     locale?: SupportedLocales | (string & {}),
+    /** `long` needs `from` and `to` in the moves (only set by pgn-reader), otherwise the short notation is written */
     notation?: string
 }
 

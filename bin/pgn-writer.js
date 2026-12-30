@@ -15,7 +15,8 @@ function loadWriter() {
 const { writeGame, isSupportedLocale, SUPPORTED_LOCALES } = loadWriter();
 
 const STDIN_FILE_NO = 0;
-const VALID_TAGS = ["no", "7r", "known", "all"];
+// Only the modes writeGame distinguishes: "7r" and "known" are written like "all".
+const VALID_TAGS = ["no", "all"];
 const VALID_NAGS = ["lichess", "core", "all", "standard"];
 const VALID_COMMENTS = ["merged", "separate"];
 const VALID_NOTATION = ["short", "long"];
@@ -34,6 +35,9 @@ OPTIONS:
   -n, --nags <mode>         NAG output mode: ${VALID_NAGS.join(", ")}
   -c, --comments <mode>     Comment output mode: ${VALID_COMMENTS.join(", ")}
   --notation <mode>         Move notation: ${VALID_NOTATION.join(", ")}
+                            "long" needs the fields "from" and "to" in each move
+                            (pgn-reader). The JSON of pgn-parser does not have
+                            them, so its moves are written in short notation.
 
 ARGS:
   <FILE>...     JSON file(s) containing a PGN game or array of games.

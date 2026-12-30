@@ -45,6 +45,9 @@ cliSuite('should reject unknown options, missing values, and unsupported locales
     assert.throws(() => cli.processArguments(['node', 'pgn-writer', '--unknown']), /Unknown option/);
     assert.throws(() => cli.processArguments(['node', 'pgn-writer', '-l']), /Missing value/);
     assert.throws(() => cli.processArguments(['node', 'pgn-writer', '--locale', 'xx']), /Unknown locale/);
+    // Not implemented by writeGame, so the CLI does not offer them (#392)
+    assert.throws(() => cli.processArguments(['node', 'pgn-writer', '--tags', '7r']), /Invalid tags/);
+    assert.throws(() => cli.processArguments(['node', 'pgn-writer', '--tags', 'known']), /Invalid tags/);
 });
 
 cliSuite('should print help with --help', () => {
@@ -100,6 +103,24 @@ cliSuite('should support explicit "-" stdin argument and exit non-zero on invali
     assert.ok(badJsonErr);
     assert.is(badJsonErr.status, 1);
     assert.ok(String(badJsonErr.stderr).includes('Invalid JSON'));
+});
+
+cliSuite('should write or omit the tags depending on --tags (#392)', () => {
+    const json = JSON.stringify(parseGame('[White "A"]\n[WhiteElo "2000"]\n\n1. e4 *'));
+    const withTags = '[White "A"]\n[Result "*"]\n[WhiteElo "2000"]\n\n1. e4 *';
+    assert.equal(runCli([], json).trim(), withTags);
+    assert.equal(runCli(['--tags', 'all'], json).trim(), withTags);
+    assert.equal(runCli(['--tags', 'no'], json).trim(), '1. e4 *');
+});
+
+cliSuite('should write --notation long only if the moves have from and to (#392)', () => {
+    const fixtures = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/reader-structure.json'), 'utf8'));
+    const { game, expectedLong } = fixtures.captures;
+    assert.equal(runCli(['--tags', 'no', '--notation', 'long'], JSON.stringify(game)).trim(), expectedLong);
+
+    // The JSON of pgn-parser has no from and to: short notation
+    const parsed = JSON.stringify(parseGame('1. e4 e5 2. Nf3 *'));
+    assert.equal(runCli(['--tags', 'no', '--notation', 'long'], parsed).trim(), '1. e4 e5 2. Nf3 *');
 });
 
 cliSuite.run();
