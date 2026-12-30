@@ -9,6 +9,7 @@ The entries for the versions up to 1.0.5 were written later from the history of 
 
 ### Changed
 
+* [#4](https://github.com/mliebelt/pgn-writer/issues/4) Support `locale` configuration option to translate piece letters into target languages (`cs`, `da`, `de`, `en`, `es`, `et`, `fi`, `fr`, `hu`, `is`, `it`, `nb`, `nl`, `no`, `pl`, `pt`, `ro`, `sv`) and add the `pgn-writer` CLI script with `--locale` / `-l`.
 * [#387](https://github.com/mliebelt/pgn-writer/issues/387) Accept separate comment arrays from `pgn-parser` 1.6.0. Use `comments: 'separate'` to preserve comment blocks or keep the default `'merged'` output.
 
 ### Fixed

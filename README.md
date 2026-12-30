@@ -73,3 +73,20 @@ writeGame(game)                       // 1. e4! ⩲ e5?? *
 writeGame(game, { nags: 'core' })     // 1. e4! $14 e5?? *
 writeGame(game, { nags: 'standard' }) // 1. e4 $1 $14 e5 $4 *
 ```
+
+### `locale`: target language for piece letters
+
+Sets the language used for piece letters (`K`, `Q`, `R`, `B`, `N`) in move notation (default `'en'`). Supported locales: `cs`, `da`, `de`, `en`, `es`, `et`, `fi`, `fr`, `hu`, `is`, `it`, `nb`, `nl`, `no`, `pl`, `pt`, `ro`, `sv`.
+
+```ts
+writeGame(game, { tags: 'no', locale: 'de' }) // 1. e4 e5 2. Sf3 Sc6 3. Lb5 *
+```
+
+## CLI
+
+`pgn-writer` converts PGN JSON (single game or array of games, e.g. from `@mliebelt/pgn-parser`) back to PGN:
+
+```bash
+pgn-parser game.pgn | pgn-writer --locale de
+pgn-writer -l fr game.json
+```

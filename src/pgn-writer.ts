@@ -1,5 +1,6 @@
 import {GameComment, PgnGame, PgnReaderMove, PgnWriterConfiguration, PgnWriterMove} from "./types";
 import {isSuffixNag, NAG_SYMBOLS} from "./nags";
+import {getPieceLetters, translateNotation} from "./i18n";
 
 export const writeGame = function(game:PgnGame, configuration:PgnWriterConfiguration = {}) {
     return writePgn(game, configuration)
@@ -176,23 +177,24 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
         return 1
     }
 
+    const pieceLetters = getPieceLetters(configuration.locale)
     const writeNotation = function (move:PgnWriterMove, sb) {
         function san(move: PgnWriterMove): string {
             function getFig (fig: string) {
                 if (fig === 'P') {
                     return ''
                 }
-                return fig
+                return pieceLetters[fig as keyof typeof pieceLetters] ?? fig
             }
             let notation = move.notation;
             if (notation.notation && configuration.notation != 'long') { // notation is filled, no need to try to compute it again
-                return notation.notation; // move like O-O and O-O-O
+                return translateNotation(notation.notation, configuration.locale); // move like O-O and O-O-O
             }
             const from = (move as PgnReaderMove).from
             const to = (move as PgnReaderMove).to
             if (configuration.notation === 'long' && (!from || !to)) {
                 // The parse tree has no fields from and to, so the long notation cannot be computed
-                return notation.notation
+                return translateNotation(notation.notation, configuration.locale)
             }
             const fig = notation.fig ? getFig(notation.fig) : ''
             let disc = notation.disc ? notation.disc : ''
@@ -202,7 +204,8 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
                 disc = from.substring(0,1)
             }
             const check = notation.check ? notation.check : ''
-            const prom = notation.promotion ? '=' + getFig(notation.promotion.substring(1,2)) : ''
+            const promPiece = notation.promotion ? (notation.promotion.startsWith('=') ? notation.promotion.substring(1, 2) : notation.promotion.substring(0, 1)) : ''
+            const prom = promPiece ? '=' + getFig(promPiece) : ''
             if (configuration.notation === 'long') {
                 return fig + from + (notation.strike ? strike : '-') + to + prom + check
             }
