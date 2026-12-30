@@ -33,6 +33,25 @@ let resultPGN = writeGame(game, { config2: 'param', ... })
 
 ## Configuration
 
+### `comments`
+
+The default, `'merged'`, writes adjacent comments as a single block.
+Use `'separate'` when reading **and** writing to preserve each block, including
+its commands. For example, with `@mliebelt/pgn-parser` 1.6.0 or newer:
+
+```ts
+const game = parseGame('1. e4 {one} {two [%csl Ra1]} *', {
+    startRule: 'game', comments: 'separate'
+})
+writeGame(game, {tags: 'no'})                       // 1. e4 {one two [%csl Ra1]} *
+writeGame(game, {tags: 'no', comments: 'separate'}) // 1. e4 {one} {two [%csl Ra1]} *
+```
+
+This applies to game comments and comments before and after moves, including
+variations. Comments already merged by the reader cannot be split again.
+As in the parser, merging repeated clock commands joins their values with a
+space. Use `'separate'` to keep individual clock values.
+
 ### `nags`: how NAGs are written
 
 | Value | Written as symbol | Everything else |
