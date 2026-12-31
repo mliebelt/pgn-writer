@@ -291,19 +291,11 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
 
     function writeTags(game, sb) {
         function writeTag(key, value, _sb) {
-            if (value) {
-                let _v
-                if (typeof value === "string") {
-                    if (value.length > 0) {
-                        _v = value
-                    } else { return }
-                } else if (typeof value === "object") {
-                    _v = value.value
-                } else {
-                    _v = value
-                }
-                _sb.append('[').append(key).append(' ').append('"').append(_v).append('"').append("]\n")
-            }
+            if (!value) { return }
+            const raw = typeof value === "object" ? value.value : value
+            const text = String(raw || "")
+            const escaped = /["\\]/.test(text) ? text.replace(/["\\]/g, "\\$&") : text
+            _sb.append(`[${key} "${escaped}"]\n`)
         }
         function consumeTag(key, tags, _sb) {
             writeTag(key, tags.get(key), _sb)
@@ -321,7 +313,7 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
             _tags.forEach(function (value, key) {
                 writeTag(key, value, sb)
             })
-            sb.append("\n")
+            if (!sb.isEmpty()) { sb.append("\n") }
         }
     }
 
