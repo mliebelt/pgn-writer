@@ -82,6 +82,15 @@ writeGame(game, { nags: 'core' })     // 1. e4! $14 e5?? *
 writeGame(game, { nags: 'standard' }) // 1. e4 $1 $14 e5 $4 *
 ```
 
+### `drawOffer`
+
+`pgn-parser` reads a draw offer `(=)` and sets `drawOffer: true` on the move. It is written again after the move and its NAGs, before the comment, because `pgn-parser` reads it only there. `(=)` is the notation of the FIDE Laws of Chess, but not valid PGN, so other programs may not read it. Use `'no'` to omit it.
+
+```ts
+writeGame(game, { tags: 'no' })                  // 1. e4 e5 (=) {why now?} 2. Nf3 *
+writeGame(game, { tags: 'no', drawOffer: 'no' }) // 1. e4 e5 {why now?} 2. Nf3 *
+```
+
 ### `locale`: target language for piece letters
 
 Sets the language used for piece letters (`K`, `Q`, `R`, `B`, `N`) in move notation (default `'en'`). Supported locales: `cs`, `da`, `de`, `en`, `es`, `et`, `fi`, `fr`, `hu`, `is`, `it`, `nb`, `nl`, `no`, `pl`, `pt`, `ro`, `sv`.

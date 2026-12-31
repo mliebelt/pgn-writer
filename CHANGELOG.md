@@ -12,6 +12,7 @@ The entries for the versions up to 1.0.5 were written later from the history of 
 * [#4](https://github.com/mliebelt/pgn-writer/issues/4) Support `locale` configuration option to translate piece letters into target languages (`cs`, `da`, `de`, `en`, `es`, `et`, `fi`, `fr`, `hu`, `is`, `it`, `nb`, `nl`, `no`, `pl`, `pt`, `ro`, `sv`) and add the `pgn-writer` CLI script with `--locale` / `-l`.
 * [#392](https://github.com/mliebelt/pgn-writer/issues/392) The CLI option `--tags` offers only `no` and `all`, the modes that are implemented. Document the limits of `tags`, `notation: 'long'` and `locale`.
 * [#387](https://github.com/mliebelt/pgn-writer/issues/387) Accept separate comment arrays from `pgn-parser` 1.6.0. Use `comments: 'separate'` to preserve comment blocks or keep the default `'merged'` output.
+* [#398](https://github.com/mliebelt/pgn-writer/issues/398) Write draw offers as `(=)`, they were lost before. Use the new option `drawOffer: 'no'` (CLI: `--draw-offer no`) to omit them, because `(=)` is not valid PGN.
 
 ### Fixed
 

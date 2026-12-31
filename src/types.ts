@@ -34,6 +34,8 @@ export type PgnWriterConfiguration = {
     comments?: 'merged' | 'separate',
     /** How NAGs are written: `lichess` (default, the symbols of Lichess / pgn-viewer), `core` (only `! ? !! ?? !? ?!`), `all` (all symbols the parser reads), `standard` (always `$<number>`) */
     nags?: ConfigurationNagsValues,
+    /** Write draw offers as `(=)` after the move (default `'yes'`). This is FIDE notation, but not valid PGN, so use `'no'` for strict PGN. */
+    drawOffer?: 'yes' | 'no',
     /** Target language / locale for piece letters in move notation (default `'en'`). Unknown locales fall back to English. */
     locale?: SupportedLocales | (string & {}),
     /** `long` needs `from` and `to` in the moves (only set by pgn-reader), otherwise the short notation is written */

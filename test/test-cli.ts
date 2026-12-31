@@ -50,6 +50,13 @@ cliSuite('should reject unknown options, missing values, and unsupported locales
     assert.throws(() => cli.processArguments(['node', 'pgn-writer', '--tags', 'known']), /Invalid tags/);
 });
 
+cliSuite('should support --draw-offer (#398)', () => {
+    const game = JSON.stringify(parseGame('1. e4 e5 (=) *'));
+    assert.is(runCli(['-t', 'no'], game).trim(), '1. e4 e5 (=) *');
+    assert.is(runCli(['-t', 'no', '--draw-offer', 'no'], game).trim(), '1. e4 e5 *');
+    assert.throws(() => cli.processArguments(['node', 'pgn-writer', '--draw-offer', 'maybe']), /Invalid draw offer/);
+});
+
 cliSuite('should print help with --help', () => {
     const out = runCli(['--help']);
     assert.ok(out.includes('USAGE:'));

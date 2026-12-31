@@ -232,6 +232,14 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
         })
     }
 
+    // The parser reads a draw offer only before a comment, so it has to be written directly after the NAGs.
+    const writeDrawOffer = function (move:PgnWriterMove, sb) {
+        if (move.drawOffer && configuration.drawOffer !== 'no') {
+            prependSpace(sb)
+            sb.append("(=)")
+        }
+    }
+
     const writeVariation = function (line:PgnWriterMove[], startNumber:number, sb) {
         prependSpace(sb)
         sb.append("(")
@@ -247,7 +255,7 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
 
     /**
      * Write the normalised notation: comment move, move number (if necessary),
-     * comment before, move, NAGs, comment after, variations.
+     * comment before, move, NAGs, draw offer, comment after, variations.
      * @param move the move in the exploded format
      * @param moveNumber the number of the move (see getMoveNumber)
      * @param isFirstInLine true for the first move of the main line or of a variation
@@ -259,6 +267,7 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
         writeNotation(move, sb)
         //write_check_or_mate(move, sb)    // not necessary if san from chess.src is used
         writeNAGs(move, sb)
+        writeDrawOffer(move, sb)
         writeCommentAfter(move, sb)
         writeVariations(move, moveNumber, sb)
     }
