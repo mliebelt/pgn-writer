@@ -42,4 +42,27 @@ tags('omits the separator when only parser messages are present', () => {
     assert.equal(writeGame(game), '1. e4')
 })
 
+for (const [header, expected] of [
+    ['[WhiteElo "-"]', '[WhiteElo "-"]'],
+    ['[BlackElo "-"]', '[BlackElo "-"]'],
+    ['[WhiteElo "0"]', '[WhiteElo "-"]'],
+    ['[WhiteElo ""]', '[WhiteElo "-"]'],
+    ['[WhiteUSCF "0"]', '[WhiteUSCF "0"]'],
+    ['[BlackUSCF "-"]', '[BlackUSCF "-"]'],
+    ['[PlyCount "0"]', '[PlyCount "0"]'],
+    ['[Board "0"]', '[Board "0"]'],
+]) {
+    tags(`writes ${header} as ${expected} (#396)`, () => {
+        const written = writeGame(parseGame(header + '\n\n1. e4'))
+        assert.equal(written, expected + '\n\n1. e4')
+        assert.equal(writeGame(parseGame(written)), written)
+    })
+}
+
+tags('still skips null and undefined values (#396)', () => {
+    const game = parseGame('1. e4')
+    Object.assign(game.tags!, {WhiteElo: null, PlyCount: undefined})
+    assert.equal(writeGame(game), '1. e4')
+})
+
 tags.run()
