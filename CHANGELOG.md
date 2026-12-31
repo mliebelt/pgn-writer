@@ -9,14 +9,21 @@ The entries for the versions up to 1.0.5 were written later from the history of 
 
 ### Changed
 
-* [#4](https://github.com/mliebelt/pgn-writer/issues/4) Support `locale` configuration option to translate piece letters into target languages (`cs`, `da`, `de`, `en`, `es`, `et`, `fi`, `fr`, `hu`, `is`, `it`, `nb`, `nl`, `no`, `pl`, `pt`, `ro`, `sv`) and add the `pgn-writer` CLI script with `--locale` / `-l`.
+### Fixed
+
+## [1.3.0](https://www.npmjs.com/package/@mliebelt/pgn-writer/v/1.3.0) 26-12-31
+
+### Changed
+
+* [#4](https://github.com/mliebelt/pgn-writer/issues/4) Support `locale` configuration option to translate piece letters into target languages (`cs`, `da`, `de`, `en`, `es`, `et`, `fi`, `fr`, `hu`, `is`, `it`, `nb`, `nl`, `no`, `pl`, `pt`, `ro`, `sv`) and add the `pgn-writer` CLI script with `--locale` / `-l` (thanks to CCMKCCMK)
 * [#392](https://github.com/mliebelt/pgn-writer/issues/392) The CLI option `--tags` offers only `no` and `all`, the modes that are implemented. Document the limits of `tags`, `notation: 'long'` and `locale`.
-* [#387](https://github.com/mliebelt/pgn-writer/issues/387) Accept separate comment arrays from `pgn-parser` 1.6.0. Use `comments: 'separate'` to preserve comment blocks or keep the default `'merged'` output.
+* [#387](https://github.com/mliebelt/pgn-writer/issues/387) Accept separate comment arrays from `pgn-parser` 1.6.0. Use `comments: 'separate'` to preserve comment blocks or keep the default `'merged'` output (thanks to lixiang-coder)
 * [#398](https://github.com/mliebelt/pgn-writer/issues/398) Write draw offers as `(=)`, they were lost before. Use the new option `drawOffer: 'no'` (CLI: `--draw-offer no`) to omit them, because `(=)` is not valid PGN.
+* Update to `pgn-types` 1.0.5, and to `pgn-parser` 1.7.0 for the tests.
 
 ### Fixed
 
-* [#394](https://github.com/mliebelt/pgn-writer/issues/394) Escape double quotes and backslashes in tag values. Omit the blank line before the moves when no tags are written.
+* [#394](https://github.com/mliebelt/pgn-writer/issues/394) Escape double quotes and backslashes in tag values. Omit the blank line before the moves when no tags are written (thanks to AmberTwideite)
 * [#396](https://github.com/mliebelt/pgn-writer/issues/396) Tags with the value `0` are not lost any more. `WhiteElo` and `BlackElo` are written as `-` (unrated player), other tags as `0`.
 
 ## [1.2.0](https://www.npmjs.com/package/@mliebelt/pgn-writer/v/1.2.0) 26-12-02
