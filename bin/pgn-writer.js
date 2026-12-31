@@ -19,6 +19,7 @@ const STDIN_FILE_NO = 0;
 const VALID_TAGS = ["no", "all"];
 const VALID_NAGS = ["lichess", "core", "all", "standard"];
 const VALID_COMMENTS = ["merged", "separate"];
+const VALID_DRAW_OFFER = ["yes", "no"];
 const VALID_NOTATION = ["short", "long"];
 
 const usage = () => `\
@@ -34,6 +35,8 @@ OPTIONS:
   -t, --tags <mode>         Tag output mode: ${VALID_TAGS.join(", ")}
   -n, --nags <mode>         NAG output mode: ${VALID_NAGS.join(", ")}
   -c, --comments <mode>     Comment output mode: ${VALID_COMMENTS.join(", ")}
+  --draw-offer <mode>       Write draw offers as "(=)": ${VALID_DRAW_OFFER.join(", ")} (default: yes)
+                            "(=)" is not valid PGN, use "no" for strict PGN.
   --notation <mode>         Move notation: ${VALID_NOTATION.join(", ")}
                             "long" needs the fields "from" and "to" in each move
                             (pgn-reader). The JSON of pgn-parser does not have
@@ -132,6 +135,13 @@ const processArguments = (argv) => {
                 const res = takeValue(args, i, flag, inlineValue);
                 i = res.nextIndex;
                 config.comments = validateChoice("comments", res.value, VALID_COMMENTS);
+                break;
+            }
+
+            case "--draw-offer": {
+                const res = takeValue(args, i, flag, inlineValue);
+                i = res.nextIndex;
+                config.drawOffer = validateChoice("draw offer", res.value, VALID_DRAW_OFFER);
                 break;
             }
 
