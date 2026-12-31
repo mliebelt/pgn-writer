@@ -15,6 +15,8 @@ The entries for the versions up to 1.0.5 were written later from the history of 
 
 ### Fixed
 
+* [#394](https://github.com/mliebelt/pgn-writer/issues/394) Escape double quotes and backslashes in tag values. Omit the blank line before the moves when no tags are written.
+
 ## [1.2.0](https://www.npmjs.com/package/@mliebelt/pgn-writer/v/1.2.0) 26-12-02
 
 ### Changed
