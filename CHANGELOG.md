@@ -16,6 +16,7 @@ The entries for the versions up to 1.0.5 were written later from the history of 
 ### Fixed
 
 * [#394](https://github.com/mliebelt/pgn-writer/issues/394) Escape double quotes and backslashes in tag values. Omit the blank line before the moves when no tags are written.
+* [#396](https://github.com/mliebelt/pgn-writer/issues/396) Tags with the value `0` are not lost any more. `WhiteElo` and `BlackElo` are written as `-` (unrated player), other tags as `0`.
 
 ## [1.2.0](https://www.npmjs.com/package/@mliebelt/pgn-writer/v/1.2.0) 26-12-02
 

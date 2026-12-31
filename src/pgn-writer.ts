@@ -291,9 +291,11 @@ const writePgn = function(game:PgnGame, configuration:PgnWriterConfiguration) {
 
     function writeTags(game, sb) {
         function writeTag(key, value, _sb) {
-            if (!value) { return }
-            const raw = typeof value === "object" ? value.value : value
-            const text = String(raw || "")
+            if (!value && value !== 0) { return }
+            let raw = typeof value === "object" ? value.value : value
+            // pgn-parser reads "-" (unrated player, PGN standard 9.1.2) as 0
+            if (raw === 0 && (key === "WhiteElo" || key === "BlackElo")) { raw = "-" }
+            const text = String(raw ?? "")
             const escaped = /["\\]/.test(text) ? text.replace(/["\\]/g, "\\$&") : text
             _sb.append(`[${key} "${escaped}"]\n`)
         }
